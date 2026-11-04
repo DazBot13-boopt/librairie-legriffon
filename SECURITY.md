@@ -33,6 +33,24 @@ contractuelles incluses d'office dans le budget (cahier des charges, section
   correctif disponible, impact métier. Aucune release ne doit partir avec une
   vulnérabilité critique exploitable connue sans mesure de réduction validée.
 
+## Paiements (FedaPay)
+
+- Intégration en client maison (`src/lib/fedapay.ts`), sans le SDK officiel
+  `fedapay` : il épingle un `axios` `^0.28.0` avec des CVE non corrigées
+  (SSRF via URL absolue, pollution de prototype, entre autres). Vérifié par
+  `npm audit` lors de l'évaluation — rien de tel dans les dépendances de
+  production du projet.
+- Webhook (`/api/webhooks/fedapay`) : signature HMAC-SHA256 vérifiée en
+  temps constant avant tout traitement, tolérance d'horodatage de 5
+  minutes, idempotence via contrainte unique sur l'identifiant d'évènement
+  (`payment_events.providerEventId`). Le statut appliqué à la commande
+  vient toujours d'un nouvel appel à l'API FedaPay, jamais du contenu brut
+  du webhook.
+- **Non vérifié contre un vrai compte FedaPay** faute d'accès réseau et de
+  clés dans cet environnement de développement — à valider avant mise en
+  production (voir le livrable « test de paiement réel Mobile Money »,
+  cahier des charges section 9, et l'avertissement dans le README).
+
 ## Hors périmètre sans contrat de maintenance
 
 La surveillance continue des avis de sécurité (CVE, GHSA, CISA KEV) et la

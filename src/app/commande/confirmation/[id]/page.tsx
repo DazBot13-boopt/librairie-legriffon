@@ -3,6 +3,15 @@ import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { formatCfa } from "@/lib/format";
+import { isFedaPayConfigured } from "@/lib/fedapay";
+
+const STATUS_MESSAGE: Record<string, string> = {
+  PENDING:
+    "Paiement en attente de confirmation. Si vous venez de payer, cette page se mettra à jour sous peu — rechargez-la dans un instant.",
+  PAID: "Paiement confirmé. Merci pour votre commande !",
+  FAILED: "Le paiement n'a pas abouti. Vous pouvez réessayer depuis votre compte.",
+  CANCELLED: "Cette commande a été annulée.",
+};
 
 export default async function OrderConfirmationPage(
   props: PageProps<"/commande/confirmation/[id]">,
@@ -23,9 +32,12 @@ export default async function OrderConfirmationPage(
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-12">
-      <h1 className="text-3xl font-semibold text-bordeaux">Commande confirmée</h1>
+      <h1 className="text-3xl font-semibold text-bordeaux">Commande enregistrée</h1>
       <p className="mt-2 text-foreground/70">
         Commande n° {order.id.slice(-8).toUpperCase()}
+      </p>
+      <p className="mt-2 text-sm font-medium">
+        {STATUS_MESSAGE[order.status] ?? order.status}
       </p>
 
       <ul className="mt-6 space-y-1 text-sm">
@@ -54,11 +66,13 @@ export default async function OrderConfirmationPage(
         </div>
       </div>
 
-      <p className="mt-6 rounded border border-gold/50 bg-beige p-4 text-sm text-foreground/70">
-        Le paiement en ligne (FedaPay / Mobile Money) sera intégré en phase 3
-        du projet. Cette commande est enregistrée avec le statut « en
-        attente » en attendant cette intégration.
-      </p>
+      {!isFedaPayConfigured() && (
+        <p className="mt-6 rounded border border-gold/50 bg-beige p-4 text-sm text-foreground/70">
+          Le paiement en ligne (FedaPay) n&apos;est pas configuré sur cet
+          environnement : cette commande reste « en attente » jusqu&apos;à
+          ce qu&apos;un paiement soit confirmé manuellement.
+        </p>
+      )}
 
       <Link href="/compte" className="mt-6 inline-block text-bordeaux underline">
         Voir mes commandes

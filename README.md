@@ -4,13 +4,22 @@ Plateforme web sur mesure pour la librairie ésotérique Le Griffon (Cotonou) :
 vente de produits physiques, box par abonnement et réservation de
 formations. Voir le cahier des charges V3 pour le périmètre complet.
 
-**État actuel : Phase 2 — Commerce.** Phase 1 (fondations, auth) terminée.
-Catalogue (Librairie, Diététique, Fournitures de bureau) avec filtres,
-panier persistant (anonyme puis fusionné au compte), commande avec calcul
-de livraison par zone et décrément de stock transactionnel. Le paiement en
-ligne (FedaPay/Mobile Money), les formations et les box restent à construire
-(voir section 10 du cahier des charges, phases 3 et 4) — les commandes sont
-pour l'instant créées avec le statut « en attente ».
+**État actuel : Phase 3 — Paiements.** Phases 1 (fondations) et 2
+(commerce) terminées. Intégration FedaPay (création de transaction,
+redirection vers la page de paiement hébergée, webhook avec vérification
+de signature et idempotence) — voir l'avertissement ci-dessous, elle n'a
+pas encore été testée contre un vrai compte FedaPay. Les formations et les
+box restent à construire (phase 4, voir section 10 du cahier des charges).
+
+> **Non testé en conditions réelles.** Cet environnement de développement
+> n'a ni accès réseau à `fedapay.com` ni compte FedaPay : l'intégration a
+> été écrite à partir de la documentation publique et du code source du
+> SDK officiel (pour les formats de requête/réponse et la signature des
+> webhooks), mais le livrable « test de paiement réel Mobile Money »
+> (cahier des charges, section 9) reste à faire avec de vraies clés
+> sandbox. Sans `FEDAPAY_SECRET_KEY`, l'application fonctionne en mode
+> dégradé : les commandes sont créées normalement avec le statut « en
+> attente », sans paiement en ligne (comportement de la phase 2).
 
 ## Stack
 
@@ -25,6 +34,9 @@ pour l'instant créées avec le statut « en attente ».
   d'accès optimiste sur `/compte`, `/commande` et `/admin`
 - Panier persistant par cookie opaque (anonyme) fusionné dans le panier du
   compte à la connexion (`src/lib/cart.ts`)
+- [FedaPay](https://fedapay.com) en client maison (`src/lib/fedapay.ts`,
+  `fetch` + `node:crypto`, zéro dépendance ajoutée) — voir « Sécurité »
+  pour pourquoi pas le SDK officiel
 
 ## Démarrage local
 
@@ -38,6 +50,13 @@ npx prisma migrate dev     # crée les tables
 npx prisma db seed         # catégories, ~24 produits de test, zones de livraison
 npm run dev                # http://localhost:3000
 ```
+
+Pour tester le paiement : renseigner `FEDAPAY_SECRET_KEY`,
+`FEDAPAY_WEBHOOK_SECRET` et `FEDAPAY_ENVIRONMENT=sandbox` dans `.env` avec
+de vraies clés sandbox FedaPay, et configurer l'URL de webhook
+`https://<votre-tunnel>/api/webhooks/fedapay` dans le dashboard FedaPay
+(un tunnel type ngrok est nécessaire en local, FedaPay ne peut pas joindre
+`localhost`).
 
 ## Scripts
 
@@ -82,6 +101,24 @@ Décisions notables pour cette phase :
 - **Pas encore d'écran d'administration du catalogue** : `npx prisma
   studio` sert d'outil provisoire pour ajouter/modifier des produits en
   attendant un back-office dédié.
+- **Client FedaPay maison plutôt que le SDK officiel `fedapay`** : ce
+  paquet épingle une plage d'`axios` (`^0.28.0`) avec une longue liste de
+  CVE sans correctif disponible, ce qu'interdit le cahier des charges
+  (7.2 : interdiction de livrer avec une vulnérabilité critique/haute
+  connue). Le client maison (`src/lib/fedapay.ts`) n'utilise que `fetch`
+  et `node:crypto` ; son comportement (formats de requête/réponse,
+  signature des webhooks) a été vérifié contre le code source du SDK
+  officiel, pas contre un vrai compte FedaPay (voir l'avertissement en
+  tête de fichier).
+- **Statut de commande jamais déduit du corps du webhook** : à chaque
+  notification, le statut vient d'un nouvel appel `GET
+  /transactions/{id}` à l'API FedaPay avec notre clé secrète, jamais du
+  contenu du payload reçu (cahier des charges 7.5).
+- **Stock non restitué automatiquement** pour une commande `PENDING`
+  abandonnée ou dont le paiement échoue : le stock est décrémenté à la
+  création de la commande (réservation) et n'est pas relâché faute de
+  mécanisme d'expiration pour l'instant — à construire si le volume de
+  commandes non payées devient un problème réel.
 
 ## Déploiement
 

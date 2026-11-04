@@ -5,6 +5,9 @@
 // Order/OrderItem — catalogue, panier et commandes pour les rubriques
 // Librairie, Diététique et Fournitures de bureau (cahier des charges 4.2,
 // 4.3, 4.5, 4.7).
+// Phase 3 (paiements) : Order.fedapayTransactionId, PaymentEvent — lien
+// vers la transaction FedaPay et journal d'idempotence des webhooks
+// (cahier des charges 5, 7.5).
 //
 // Pas encore modélisé (phases suivantes) : formations/sessions/inscriptions
 // (phase 4), box/abonnements (phase 4), avis clients, adresses réutilisables
@@ -149,6 +152,7 @@ model DeliveryZone {
 enum OrderStatus {
   PENDING
   PAID
+  FAILED
   CANCELLED
 }
 
@@ -157,6 +161,12 @@ model Order {
   userId String
   user   User        @relation(fields: [userId], references: [id])
   status OrderStatus @default(PENDING)
+
+  // Identifiant de la transaction FedaPay correspondante, utilisé par le
+  // webhook pour retrouver la commande à mettre à jour. Nul tant que la
+  // commande n'a pas été envoyée au paiement (ou si FedaPay n'est pas
+  // configuré, voir lib/fedapay.ts).
+  fedapayTransactionId String? @unique
 
   deliveryZoneId String
   deliveryZone   DeliveryZone @relation(fields: [deliveryZoneId], references: [id])
@@ -173,13 +183,32 @@ model Order {
   deliveryFeeCfa Int
   totalCfa       Int
 
-  items OrderItem[]
+  items         OrderItem[]
+  paymentEvents PaymentEvent[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@index([userId])
   @@map("orders")
+}
+
+// Journal d'idempotence des notifications de paiement (cahier des charges
+// 5 "événements de paiement", 7.5 "idempotence et protection contre
+// rejouement"). Un `providerEventId` déjà vu fait échouer l'insertion
+// (contrainte unique) : le webhook renvoie alors 200 sans retraiter
+// l'évènement.
+model PaymentEvent {
+  id              String   @id @default(cuid())
+  provider        String   @default("fedapay")
+  providerEventId String?  @unique
+  transactionId   String
+  orderId         String
+  order           Order    @relation(fields: [orderId], references: [id])
+  rawPayload      Json
+  createdAt       DateTime @default(now())
+
+  @@map("payment_events")
 }
 
 model OrderItem {

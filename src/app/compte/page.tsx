@@ -6,6 +6,7 @@ import { formatCfa } from "@/lib/format";
 const STATUS_LABEL: Record<string, string> = {
   PENDING: "En attente de paiement",
   PAID: "Payée",
+  FAILED: "Paiement échoué",
   CANCELLED: "Annulée",
 };
 
