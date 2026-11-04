@@ -1,9 +1,14 @@
-// Le Griffon — schema Prisma (Phase 1 : fondations)
+// Le Griffon — schema Prisma
 //
-// Seuls les modèles nécessaires à l'authentification sont définis ici.
-// Les entités métier listées en section 6 du cahier des charges (catalogue,
-// commandes, formations, box, etc.) seront ajoutées phase par phase, avec
-// leurs propres migrations versionnées.
+// Phase 1 (fondations) : User.
+// Phase 2 (commerce) : Category, Product, Cart/CartItem, DeliveryZone,
+// Order/OrderItem — catalogue, panier et commandes pour les rubriques
+// Librairie, Diététique et Fournitures de bureau (cahier des charges 4.2,
+// 4.3, 4.5, 4.7).
+//
+// Pas encore modélisé (phases suivantes) : formations/sessions/inscriptions
+// (phase 4), box/abonnements (phase 4), avis clients, adresses réutilisables
+// (actuellement capturées à la commande, voir Order).
 
 generator client {
   provider = "prisma-client"
@@ -20,20 +25,177 @@ enum Role {
 }
 
 model User {
-  id           String   @id @default(cuid())
-  email        String   @unique
+  id           String  @id @default(cuid())
+  email        String  @unique
   passwordHash String
   name         String?
-  role         Role     @default(CLIENT)
+  role         Role    @default(CLIENT)
 
   // TOTP MFA — obligatoire pour les administrateurs (cahier des charges 7.4).
   // Le flux d'activation sera construit avec les premières pages d'admin ;
   // les colonnes existent déjà pour ne pas nécessiter de migration plus tard.
-  mfaEnabled   Boolean  @default(false)
-  mfaSecret    String?
+  mfaEnabled Boolean @default(false)
+  mfaSecret  String?
 
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  cart   Cart?
+  orders Order[]
 
   @@map("users")
+}
+
+// --- Catalogue -------------------------------------------------------
+
+// Les trois rubriques catalogue du cahier des charges (4.2, 4.3, 4.5). La
+// Formation (4.4) n'est pas un produit du catalogue : elle aura son propre
+// modèle en phase 4.
+enum Section {
+  LIBRAIRIE
+  DIETETIQUE
+  FOURNITURES
+}
+
+model Category {
+  id      String  @id @default(cuid())
+  slug    String  @unique
+  name    String
+  section Section
+  order   Int     @default(0)
+
+  products Product[]
+
+  @@map("categories")
+}
+
+model Product {
+  id          String  @id @default(cuid())
+  slug        String  @unique
+  name        String
+  description String
+  priceCfa    Int
+  stock       Int     @default(0)
+  // Utilisé pour le filtre "auteur" de la Librairie (4.2) ; sans objet pour
+  // les autres rubriques.
+  author      String?
+  imageUrl    String?
+  isActive    Boolean @default(true)
+
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id])
+
+  cartItems  CartItem[]
+  orderItems OrderItem[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([categoryId])
+  @@map("products")
+}
+
+// --- Panier ------------------------------------------------------------
+
+// Panier persistant (cahier des charges 4.7). Rattaché à l'utilisateur une
+// fois connecté ; sinon identifié par un jeton de cookie opaque et fusionné
+// dans le panier du compte à la connexion (voir lib/cart.ts).
+model Cart {
+  id     String  @id @default(cuid())
+  userId String? @unique
+  user   User?   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token  String? @unique
+
+  items CartItem[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("carts")
+}
+
+model CartItem {
+  id        String  @id @default(cuid())
+  cartId    String
+  cart      Cart    @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product @relation(fields: [productId], references: [id])
+  quantity  Int
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([cartId, productId])
+  @@map("cart_items")
+}
+
+// --- Livraison et commandes ---------------------------------------------
+
+// Zones de livraison (4.7). Tarifs indicatifs saisis en seed, à valider
+// avec le client (section 11, question 4) avant mise en production.
+model DeliveryZone {
+  id          String  @id @default(cuid())
+  slug        String  @unique
+  name        String
+  feeCfa      Int
+  description String?
+  order       Int     @default(0)
+
+  orders Order[]
+
+  @@map("delivery_zones")
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  CANCELLED
+}
+
+model Order {
+  id     String      @id @default(cuid())
+  userId String
+  user   User        @relation(fields: [userId], references: [id])
+  status OrderStatus @default(PENDING)
+
+  deliveryZoneId String
+  deliveryZone   DeliveryZone @relation(fields: [deliveryZoneId], references: [id])
+
+  // Capturées à la commande plutôt que dans un carnet d'adresses réutilisable
+  // pour cette phase (simplification assumée, voir schema.prisma en tête de
+  // fichier).
+  recipientName  String
+  recipientPhone String
+  addressLine    String
+  city           String
+
+  subtotalCfa    Int
+  deliveryFeeCfa Int
+  totalCfa       Int
+
+  items OrderItem[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@map("orders")
+}
+
+model OrderItem {
+  id      String @id @default(cuid())
+  orderId String
+  order   Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  productId String
+  product   Product @relation(fields: [productId], references: [id])
+
+  // Copie figée au moment de la commande : le prix catalogue peut changer
+  // ensuite sans altérer l'historique des commandes passées.
+  productName  String
+  unitPriceCfa Int
+  quantity     Int
+  lineTotalCfa Int
+
+  @@map("order_items")
 }

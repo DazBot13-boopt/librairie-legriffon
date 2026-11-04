@@ -1,15 +1,20 @@
 import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth";
 import { logoutAction } from "@/app/(auth)/actions";
+import { getCartItemCount } from "@/lib/cart";
 
 const PILIERS = [
   { href: "/librairie", label: "Librairie" },
   { href: "/dietetique", label: "Diététique" },
+  { href: "/fournitures", label: "Fournitures" },
   { href: "/formation", label: "Formation" },
 ];
 
 export async function SiteHeader() {
-  const user = await getCurrentUser();
+  const [user, cartCount] = await Promise.all([
+    getCurrentUser(),
+    getCartItemCount(),
+  ]);
 
   return (
     <header className="bg-bordeaux text-beige">
@@ -31,6 +36,9 @@ export async function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-4 text-sm">
+          <Link href="/panier" className="hover:text-gold">
+            Panier{cartCount > 0 && ` (${cartCount})`}
+          </Link>
           {user ? (
             <>
               <Link href="/compte" className="hover:text-gold">

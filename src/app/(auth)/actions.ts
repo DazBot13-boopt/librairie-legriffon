@@ -7,6 +7,7 @@ import { getSession } from "@/lib/session";
 import { hashPassword, verifyPassword } from "@/lib/auth";
 import { registerSchema, loginSchema } from "@/lib/validation/auth";
 import { checkRateLimit } from "@/lib/rate-limit";
+import { mergeAnonymousCartIntoUser } from "@/lib/cart";
 
 export type AuthFormState =
   | { errors?: Record<string, string[]>; message?: string }
@@ -59,6 +60,7 @@ export async function registerAction(
   session.userId = user.id;
   session.role = user.role;
   await session.save();
+  await mergeAnonymousCartIntoUser(user.id);
 
   redirect("/compte");
 }
@@ -105,6 +107,7 @@ export async function loginAction(
   session.userId = user.id;
   session.role = user.role;
   await session.save();
+  await mergeAnonymousCartIntoUser(user.id);
 
   redirect(user.role === "ADMIN" ? "/admin" : "/compte");
 }

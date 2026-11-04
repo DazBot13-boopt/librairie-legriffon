@@ -1,14 +1,15 @@
-export default function LibrairiePage() {
+import { CatalogSection } from "@/components/catalog/catalog-section";
+
+export default async function LibrairiePage(props: PageProps<"/librairie">) {
+  const searchParams = await props.searchParams;
+
   return (
-    <div className="mx-auto max-w-3xl px-4 py-16 text-center">
-      <h1 className="text-3xl font-semibold text-bordeaux">
-        Librairie ésotérique
-      </h1>
-      <p className="mt-4 text-foreground/70">
-        Le catalogue (astrologie, tarot &amp; oracles, rituels &amp; magie,
-        bougies &amp; encens, pierres &amp; cristaux) arrive en phase 2 du
-        projet.
-      </p>
-    </div>
+    <CatalogSection
+      section="LIBRAIRIE"
+      title="Librairie ésotérique"
+      basePath="/librairie"
+      showAuthorFilter
+      searchParams={searchParams}
+    />
   );
 }
