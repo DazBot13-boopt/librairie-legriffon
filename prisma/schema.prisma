@@ -1,0 +1,39 @@
+// Le Griffon — schema Prisma (Phase 1 : fondations)
+//
+// Seuls les modèles nécessaires à l'authentification sont définis ici.
+// Les entités métier listées en section 6 du cahier des charges (catalogue,
+// commandes, formations, box, etc.) seront ajoutées phase par phase, avec
+// leurs propres migrations versionnées.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  CLIENT
+  ADMIN
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String?
+  role         Role     @default(CLIENT)
+
+  // TOTP MFA — obligatoire pour les administrateurs (cahier des charges 7.4).
+  // Le flux d'activation sera construit avec les premières pages d'admin ;
+  // les colonnes existent déjà pour ne pas nécessiter de migration plus tard.
+  mfaEnabled   Boolean  @default(false)
+  mfaSecret    String?
+
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("users")
+}

@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f1e6; /* beige clair */
+  --foreground: #2a1c1c;
+  --color-bordeaux: #8b0000;
+  --color-bordeaux-dark: #5c0000;
+  --color-gold: #d4af37;
+  --color-beige: #f7f1e6;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-bordeaux: var(--color-bordeaux);
+  --color-bordeaux-dark: var(--color-bordeaux-dark);
+  --color-gold: var(--color-gold);
+  --color-beige: var(--color-beige);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}

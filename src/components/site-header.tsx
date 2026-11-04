@@ -1,0 +1,67 @@
+import Link from "next/link";
+import { getCurrentUser } from "@/lib/auth";
+import { logoutAction } from "@/app/(auth)/actions";
+
+const PILIERS = [
+  { href: "/librairie", label: "Librairie" },
+  { href: "/dietetique", label: "Diététique" },
+  { href: "/formation", label: "Formation" },
+];
+
+export async function SiteHeader() {
+  const user = await getCurrentUser();
+
+  return (
+    <header className="bg-bordeaux text-beige">
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-4 py-4">
+        <Link href="/" className="text-xl font-semibold tracking-wide text-gold">
+          Le Griffon
+        </Link>
+
+        <nav className="flex flex-wrap items-center gap-4 text-sm">
+          {PILIERS.map((pilier) => (
+            <Link
+              key={pilier.href}
+              href={pilier.href}
+              className="hover:text-gold"
+            >
+              {pilier.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-4 text-sm">
+          {user ? (
+            <>
+              <Link href="/compte" className="hover:text-gold">
+                Mon compte
+              </Link>
+              {user.role === "ADMIN" && (
+                <Link href="/admin" className="hover:text-gold">
+                  Administration
+                </Link>
+              )}
+              <form action={logoutAction}>
+                <button type="submit" className="hover:text-gold">
+                  Déconnexion
+                </button>
+              </form>
+            </>
+          ) : (
+            <>
+              <Link href="/connexion" className="hover:text-gold">
+                Connexion
+              </Link>
+              <Link
+                href="/inscription"
+                className="rounded bg-gold px-3 py-1.5 font-medium text-bordeaux-dark hover:brightness-95"
+              >
+                Créer un compte
+              </Link>
+            </>
+          )}
+        </div>
+      </div>
+    </header>
+  );
+}
