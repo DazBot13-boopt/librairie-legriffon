@@ -8,6 +8,7 @@ const PILIERS = [
   { href: "/dietetique", label: "Diététique" },
   { href: "/fournitures", label: "Fournitures" },
   { href: "/formation", label: "Formation" },
+  { href: "/box", label: "Box" },
 ];
 
 export async function SiteHeader() {

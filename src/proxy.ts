@@ -3,7 +3,13 @@ import { unsealData } from "iron-session";
 import { SESSION_COOKIE_NAME, getSessionSecret } from "@/lib/session-config";
 import type { SessionData } from "@/lib/session";
 
-const PROTECTED_PREFIXES = ["/compte", "/admin", "/commande"];
+const PROTECTED_PREFIXES = [
+  "/compte",
+  "/admin",
+  "/commande",
+  "/formation/confirmation",
+  "/box/confirmation",
+];
 
 function cspHeader(nonce: string) {
   const isDev = process.env.NODE_ENV === "development";

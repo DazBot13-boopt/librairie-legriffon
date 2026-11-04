@@ -8,10 +8,16 @@
 // Phase 3 (paiements) : Order.fedapayTransactionId, PaymentEvent — lien
 // vers la transaction FedaPay et journal d'idempotence des webhooks
 // (cahier des charges 5, 7.5).
+// Phase 4 (formations et box) : Training/TrainingRegistration,
+// BoxPlan/Subscription (cahier des charges 4.4, 4.6). PaymentEvent est
+// devenu générique (subjectType/subjectId) car trois types d'objets
+// peuvent maintenant être payés via FedaPay.
 //
-// Pas encore modélisé (phases suivantes) : formations/sessions/inscriptions
-// (phase 4), box/abonnements (phase 4), avis clients, adresses réutilisables
-// (actuellement capturées à la commande, voir Order).
+// Pas encore modélisé : avis clients, adresses réutilisables (actuellement
+// capturées à la commande, voir Order), vidéos de formation à la demande
+// (question ouverte, cahier des charges section 11), expiration/relance
+// automatique des abonnements (pas de tâche planifiée dans le projet pour
+// l'instant — voir README).
 
 generator client {
   provider = "prisma-client"
@@ -43,8 +49,10 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  cart   Cart?
-  orders Order[]
+  cart                  Cart?
+  orders                Order[]
+  trainingRegistrations TrainingRegistration[]
+  subscriptions         Subscription[]
 
   @@map("users")
 }
@@ -183,8 +191,7 @@ model Order {
   deliveryFeeCfa Int
   totalCfa       Int
 
-  items         OrderItem[]
-  paymentEvents PaymentEvent[]
+  items OrderItem[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -198,13 +205,17 @@ model Order {
 // rejouement"). Un `providerEventId` déjà vu fait échouer l'insertion
 // (contrainte unique) : le webhook renvoie alors 200 sans retraiter
 // l'évènement.
+//
+// `subjectType`/`subjectId` plutôt qu'une relation directe : une
+// transaction FedaPay peut payer une commande, une inscription à une
+// formation ou un abonnement (voir src/app/api/webhooks/fedapay/route.ts).
 model PaymentEvent {
   id              String   @id @default(cuid())
   provider        String   @default("fedapay")
   providerEventId String?  @unique
   transactionId   String
-  orderId         String
-  order           Order    @relation(fields: [orderId], references: [id])
+  subjectType     String
+  subjectId       String
   rawPayload      Json
   createdAt       DateTime @default(now())
 
@@ -227,4 +238,133 @@ model OrderItem {
   lineTotalCfa Int
 
   @@map("order_items")
+}
+
+// --- Formations ----------------------------------------------------------
+
+// Thématiques de la Formation spirituelle (4.4).
+enum TrainingTheme {
+  KABBALE
+  GNOSE
+  PHILOSOPHIE
+  ALCHIMIE
+}
+
+enum TrainingMode {
+  PRESENTIEL
+  DISTANCE
+  HYBRIDE
+}
+
+model Training {
+  id          String        @id @default(cuid())
+  slug        String        @unique
+  title       String
+  description String
+  theme       TrainingTheme
+  mode        TrainingMode
+  priceCfa    Int
+  startAt     DateTime
+  durationMin Int
+
+  // Capacité limitée des ateliers (4.4). Décrémenté de façon atomique à
+  // l'inscription, comme Product.stock (cahier des charges 7.4) ; relâché
+  // si le paiement échoue (voir le webhook).
+  capacity       Int
+  seatsRemaining Int
+
+  // "Accès privé après confirmation effective du paiement" (4.4) : ces deux
+  // champs ne doivent jamais être exposés par une requête publique, voir
+  // lib/training.ts — seule la page de confirmation, une fois l'inscription
+  // CONFIRMED, les affiche (7.5 : "limitation de diffusion des liens").
+  location   String?
+  remoteLink String?
+
+  isActive Boolean @default(true)
+
+  registrations TrainingRegistration[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("trainings")
+}
+
+enum RegistrationStatus {
+  PENDING
+  CONFIRMED
+  FAILED
+  CANCELLED
+}
+
+model TrainingRegistration {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+
+  trainingId String
+  training   Training @relation(fields: [trainingId], references: [id])
+
+  status       RegistrationStatus @default(PENDING)
+  // Copié depuis Training.priceCfa à l'inscription : le prix catalogue
+  // peut changer ensuite sans affecter une inscription déjà créée.
+  pricePaidCfa Int
+
+  fedapayTransactionId String? @unique
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, trainingId])
+  @@map("training_registrations")
+}
+
+// --- Box / abonnements -----------------------------------------------------
+
+model BoxPlan {
+  id                  String  @id @default(cuid())
+  slug                String  @unique
+  name                String
+  billingPeriodMonths Int
+  priceCfa            Int
+  description         String
+  order               Int     @default(0)
+  isActive            Boolean @default(true)
+
+  subscriptions Subscription[]
+
+  @@map("box_plans")
+}
+
+enum SubscriptionStatus {
+  PENDING
+  ACTIVE
+  CANCELLED
+  FAILED
+}
+
+model Subscription {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+
+  boxPlanId String
+  boxPlan   BoxPlan @relation(fields: [boxPlanId], references: [id])
+
+  status SubscriptionStatus @default(PENDING)
+
+  // Non renseignés tant que le premier paiement n'est pas confirmé (statut
+  // PENDING). Le paiement récurrent automatique n'est pas confirmé
+  // techniquement avec FedaPay (cahier des charges 7.5) : le renouvellement
+  // se fait manuellement (voir src/app/box/actions.ts), d'où ces deux
+  // dates plutôt qu'un simple "actif/inactif".
+  currentPeriodStart DateTime?
+  currentPeriodEnd   DateTime?
+
+  fedapayTransactionId String? @unique
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("subscriptions")
 }

@@ -368,14 +368,216 @@ async function seedDeliveryZones() {
   }
 }
 
+// Dates relatives à "maintenant" : des dates fixes finiraient par passer et
+// disparaître de la liste des prochains ateliers (listUpcomingTrainings
+// filtre startAt >= maintenant).
+function daysFromNow(days: number, hour: number): Date {
+  const date = new Date();
+  date.setDate(date.getDate() + days);
+  date.setHours(hour, 0, 0, 0);
+  return date;
+}
+
+type TrainingSeed = {
+  slug: string;
+  title: string;
+  description: string;
+  theme: "KABBALE" | "GNOSE" | "PHILOSOPHIE" | "ALCHIMIE";
+  mode: "PRESENTIEL" | "DISTANCE" | "HYBRIDE";
+  priceCfa: number;
+  startAt: Date;
+  durationMin: number;
+  capacity: number;
+  location?: string;
+  remoteLink?: string;
+};
+
+const LIBRAIRIE_ADDRESS = "Librairie Le Griffon, Cotonou";
+
+const TRAININGS: TrainingSeed[] = [
+  {
+    slug: "kabbale-pratique-initiation",
+    title: "Kabbale pratique — initiation",
+    description: "Atelier d'introduction à l'arbre de vie et à ses applications pratiques.",
+    theme: "KABBALE",
+    mode: "HYBRIDE",
+    priceCfa: 15000,
+    startAt: daysFromNow(10, 17),
+    durationMin: 150,
+    capacity: 12,
+    location: LIBRAIRIE_ADDRESS,
+    remoteLink: "https://meet.example.com/griffon-kabbale-10",
+  },
+  {
+    slug: "kabbale-pratique-approfondissement",
+    title: "Kabbale pratique — approfondissement",
+    description: "Pour les participants ayant suivi l'initiation : exercices avancés.",
+    theme: "KABBALE",
+    mode: "PRESENTIEL",
+    priceCfa: 18000,
+    startAt: daysFromNow(24, 17),
+    durationMin: 150,
+    capacity: 10,
+    location: LIBRAIRIE_ADDRESS,
+  },
+  {
+    slug: "gnose-textes-fondateurs",
+    title: "Gnose — lecture des textes fondateurs",
+    description: "Étude commentée d'extraits de la bibliothèque de Nag Hammadi.",
+    theme: "GNOSE",
+    mode: "DISTANCE",
+    priceCfa: 12000,
+    startAt: daysFromNow(14, 19),
+    durationMin: 120,
+    capacity: 20,
+    remoteLink: "https://meet.example.com/griffon-gnose-14",
+  },
+  {
+    slug: "gnose-pratiques-contemplatives",
+    title: "Gnose — pratiques contemplatives",
+    description: "Exercices de contemplation issus de la tradition gnostique.",
+    theme: "GNOSE",
+    mode: "HYBRIDE",
+    priceCfa: 14000,
+    startAt: daysFromNow(31, 17),
+    durationMin: 120,
+    capacity: 15,
+    location: LIBRAIRIE_ADDRESS,
+    remoteLink: "https://meet.example.com/griffon-gnose-31",
+  },
+  {
+    slug: "philosophie-esoterique-courants",
+    title: "Philosophie ésotérique — grands courants",
+    description: "Panorama des courants ésotériques occidentaux du XIXe siècle à nos jours.",
+    theme: "PHILOSOPHIE",
+    mode: "PRESENTIEL",
+    priceCfa: 10000,
+    startAt: daysFromNow(7, 18),
+    durationMin: 120,
+    capacity: 18,
+    location: LIBRAIRIE_ADDRESS,
+  },
+  {
+    slug: "philosophie-esoterique-hermetisme",
+    title: "Philosophie ésotérique — l'hermétisme",
+    description: "Le Corpus Hermeticum et son influence sur la pensée occidentale.",
+    theme: "PHILOSOPHIE",
+    mode: "DISTANCE",
+    priceCfa: 11000,
+    startAt: daysFromNow(21, 19),
+    durationMin: 120,
+    capacity: 25,
+    remoteLink: "https://meet.example.com/griffon-philo-21",
+  },
+  {
+    slug: "alchimie-symbolisme",
+    title: "Alchimie — initiation au symbolisme",
+    description: "Lecture des principaux symboles alchimiques et de leur signification.",
+    theme: "ALCHIMIE",
+    mode: "PRESENTIEL",
+    priceCfa: 16000,
+    startAt: daysFromNow(17, 17),
+    durationMin: 150,
+    capacity: 10,
+    location: LIBRAIRIE_ADDRESS,
+  },
+  {
+    slug: "alchimie-pratiques-spagyriques",
+    title: "Alchimie — pratiques spagyriques",
+    description: "Introduction aux préparations spagyriques à base de plantes.",
+    theme: "ALCHIMIE",
+    mode: "HYBRIDE",
+    priceCfa: 20000,
+    startAt: daysFromNow(38, 17),
+    durationMin: 180,
+    capacity: 8,
+    location: LIBRAIRIE_ADDRESS,
+    remoteLink: "https://meet.example.com/griffon-alchimie-38",
+  },
+];
+
+async function seedTrainings() {
+  for (const training of TRAININGS) {
+    await prisma.training.upsert({
+      where: { slug: training.slug },
+      update: {
+        title: training.title,
+        description: training.description,
+        theme: training.theme,
+        mode: training.mode,
+        priceCfa: training.priceCfa,
+        startAt: training.startAt,
+        durationMin: training.durationMin,
+        capacity: training.capacity,
+        location: training.location,
+        remoteLink: training.remoteLink,
+      },
+      create: {
+        slug: training.slug,
+        title: training.title,
+        description: training.description,
+        theme: training.theme,
+        mode: training.mode,
+        priceCfa: training.priceCfa,
+        startAt: training.startAt,
+        durationMin: training.durationMin,
+        capacity: training.capacity,
+        seatsRemaining: training.capacity,
+        location: training.location,
+        remoteLink: training.remoteLink,
+      },
+    });
+  }
+}
+
+const BOX_PLANS = [
+  {
+    slug: "box-mensuelle",
+    name: "Box mensuelle",
+    billingPeriodMonths: 1,
+    priceCfa: 15000,
+    description: "Un livre, une pierre et une bougie thématique chaque mois.",
+    order: 1,
+  },
+  {
+    slug: "box-trimestrielle",
+    name: "Box trimestrielle",
+    billingPeriodMonths: 3,
+    priceCfa: 40000,
+    description: "La formule mensuelle, facturée tous les trois mois.",
+    order: 2,
+  },
+  {
+    slug: "box-annuelle",
+    name: "Box annuelle",
+    billingPeriodMonths: 12,
+    priceCfa: 150000,
+    description: "La formule la plus avantageuse, facturée une fois par an.",
+    order: 3,
+  },
+];
+
+async function seedBoxPlans() {
+  for (const plan of BOX_PLANS) {
+    await prisma.boxPlan.upsert({
+      where: { slug: plan.slug },
+      update: plan,
+      create: plan,
+    });
+  }
+}
+
 async function main() {
   await seedSection("LIBRAIRIE", LIBRAIRIE);
   await seedSection("DIETETIQUE", DIETETIQUE);
   await seedSection("FOURNITURES", FOURNITURES);
   await seedDeliveryZones();
+  await seedTrainings();
+  await seedBoxPlans();
 
   const productCount = await prisma.product.count();
-  console.log(`Seed terminé : ${productCount} produits.`);
+  const trainingCount = await prisma.training.count();
+  console.log(`Seed terminé : ${productCount} produits, ${trainingCount} formations.`);
 }
 
 main()

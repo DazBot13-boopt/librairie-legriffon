@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { formatCfa } from "@/lib/format";
+import { renewAction, cancelSubscriptionAction } from "@/app/box/actions";
 
 const STATUS_LABEL: Record<string, string> = {
   PENDING: "En attente de paiement",
@@ -10,12 +11,37 @@ const STATUS_LABEL: Record<string, string> = {
   CANCELLED: "Annulée",
 };
 
+const TRAINING_STATUS_LABEL: Record<string, string> = {
+  PENDING: "En attente de paiement",
+  CONFIRMED: "Confirmée",
+  FAILED: "Paiement échoué",
+  CANCELLED: "Annulée",
+};
+
+const SUBSCRIPTION_STATUS_LABEL: Record<string, string> = {
+  PENDING: "En attente de paiement",
+  ACTIVE: "Actif",
+  FAILED: "Paiement échoué",
+  CANCELLED: "Résilié",
+};
+
+const dateFormatter = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long" });
+
 export default async function ComptePage() {
   const user = await requireUser();
-  const orders = await prisma.order.findMany({
-    where: { userId: user.id },
-    orderBy: { createdAt: "desc" },
-  });
+  const [orders, registrations, subscription] = await Promise.all([
+    prisma.order.findMany({ where: { userId: user.id }, orderBy: { createdAt: "desc" } }),
+    prisma.trainingRegistration.findMany({
+      where: { userId: user.id },
+      include: { training: true },
+      orderBy: { createdAt: "desc" },
+    }),
+    prisma.subscription.findFirst({
+      where: { userId: user.id },
+      include: { boxPlan: true },
+      orderBy: { createdAt: "desc" },
+    }),
+  ]);
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-16">
@@ -60,9 +86,68 @@ export default async function ComptePage() {
         </ul>
       )}
 
+      <h2 className="mt-10 text-xl font-semibold text-bordeaux">Mes formations</h2>
+      {registrations.length === 0 ? (
+        <p className="mt-2 text-sm text-foreground/60">Aucune inscription pour le moment.</p>
+      ) : (
+        <ul className="mt-4 divide-y divide-bordeaux/10">
+          {registrations.map((registration) => (
+            <li key={registration.id} className="flex items-center justify-between py-3">
+              <div>
+                <Link
+                  href={`/formation/confirmation/${registration.id}`}
+                  className="font-medium text-bordeaux underline"
+                >
+                  {registration.training.title}
+                </Link>
+                <p className="text-sm text-foreground/60">
+                  {TRAINING_STATUS_LABEL[registration.status] ?? registration.status}
+                </p>
+              </div>
+              <span className="font-medium">{formatCfa(registration.pricePaidCfa)}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <h2 className="mt-10 text-xl font-semibold text-bordeaux">Mon abonnement box</h2>
+      {!subscription ? (
+        <p className="mt-2 text-sm text-foreground/60">
+          Aucun abonnement.{" "}
+          <Link href="/box" className="text-bordeaux underline">
+            Découvrir les formules
+          </Link>
+        </p>
+      ) : (
+        <div className="mt-4 rounded border border-bordeaux/20 bg-beige p-4">
+          <p className="font-medium">{subscription.boxPlan.name}</p>
+          <p className="text-sm text-foreground/60">
+            {SUBSCRIPTION_STATUS_LABEL[subscription.status] ?? subscription.status}
+            {subscription.currentPeriodEnd &&
+              ` — accès jusqu'au ${dateFormatter.format(subscription.currentPeriodEnd)}`}
+          </p>
+
+          {subscription.status !== "CANCELLED" && (
+            <div className="mt-3 flex gap-3">
+              <form action={renewAction}>
+                <input type="hidden" name="subscriptionId" value={subscription.id} />
+                <button type="submit" className="rounded bg-bordeaux px-4 py-1.5 text-sm font-medium text-beige">
+                  Renouveler
+                </button>
+              </form>
+              <form action={cancelSubscriptionAction}>
+                <input type="hidden" name="subscriptionId" value={subscription.id} />
+                <button type="submit" className="text-sm text-bordeaux underline">
+                  Résilier
+                </button>
+              </form>
+            </div>
+          )}
+        </div>
+      )}
+
       <p className="mt-8 text-sm text-foreground/60">
-        Adresses réutilisables, accès aux formations et gestion des box
-        arriveront avec les phases correspondantes du projet.
+        Adresses réutilisables arriveront avec une phase ultérieure du projet.
       </p>
     </div>
   );

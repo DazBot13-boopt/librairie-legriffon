@@ -5,14 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
 import { getCartWithItems } from "@/lib/cart";
 import { checkoutSchema } from "@/lib/validation/checkout";
-import { createTransactionWithCheckoutUrl, isFedaPayConfigured } from "@/lib/fedapay";
-
-function splitRecipientName(fullName: string): { firstname: string; lastname: string } {
-  const parts = fullName.trim().split(/\s+/);
-  const firstname = parts[0] ?? fullName;
-  const lastname = parts.slice(1).join(" ") || firstname;
-  return { firstname, lastname };
-}
+import { startPayment } from "@/lib/payment-flow";
 
 export type CheckoutFormState =
   | { errors?: Record<string, string[]>; message?: string }
@@ -110,38 +103,19 @@ export async function checkoutAction(
     throw error;
   }
 
-  let checkoutUrl: string | null = null;
+  const payment = await startPayment({
+    amountCfa: totalCfa,
+    description: `Commande Le Griffon n° ${orderId.slice(-8).toUpperCase()}`,
+    callbackPath: `/commande/confirmation/${orderId}`,
+    customerEmail: user.email,
+    customerFullName: parsed.data.recipientName,
+    linkTransaction: (transactionId) =>
+      prisma.order.update({ where: { id: orderId }, data: { fedapayTransactionId: transactionId } }),
+  });
 
-  if (isFedaPayConfigured()) {
-    try {
-      const { firstname, lastname } = splitRecipientName(parsed.data.recipientName);
-      const appUrl = process.env.APP_URL ?? "http://localhost:3000";
-
-      const result = await createTransactionWithCheckoutUrl({
-        amountCfa: totalCfa,
-        description: `Commande Le Griffon n° ${orderId.slice(-8).toUpperCase()}`,
-        callbackUrl: `${appUrl}/commande/confirmation/${orderId}`,
-        customer: { firstname, lastname, email: user.email },
-      });
-
-      await prisma.order.update({
-        where: { id: orderId },
-        data: { fedapayTransactionId: String(result.transactionId) },
-      });
-
-      checkoutUrl = result.checkoutUrl;
-    } catch (error) {
-      console.error("[checkout] échec de création de la transaction FedaPay", error);
-      return {
-        message:
-          "Le paiement en ligne est momentanément indisponible. Votre commande est enregistrée : réessayez depuis votre compte.",
-      };
-    }
-  } else {
-    console.warn(
-      "[checkout] FEDAPAY_SECRET_KEY absent : commande créée sans paiement en ligne (voir .env.example).",
-    );
+  if ("errorMessage" in payment) {
+    return { message: payment.errorMessage };
   }
 
-  redirect(checkoutUrl ?? `/commande/confirmation/${orderId}`);
+  redirect(payment.redirectUrl);
 }

@@ -1,12 +1,91 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyFedapayWebhookSignature } from "@/lib/fedapay-webhook";
 import { retrieveTransaction, mapFedapayStatusToOrderStatus } from "@/lib/fedapay";
+import { activateSubscriptionPeriod } from "@/lib/subscription";
 import { prisma } from "@/lib/prisma";
+
+type Subject =
+  | { type: "order"; id: string; status: string }
+  | { type: "training_registration"; id: string; status: string; trainingId: string }
+  | { type: "subscription"; id: string; status: string };
+
+async function findSubject(transactionId: string): Promise<Subject | null> {
+  const order = await prisma.order.findUnique({
+    where: { fedapayTransactionId: transactionId },
+    select: { id: true, status: true },
+  });
+  if (order) return { type: "order", id: order.id, status: order.status };
+
+  const registration = await prisma.trainingRegistration.findUnique({
+    where: { fedapayTransactionId: transactionId },
+    select: { id: true, status: true, trainingId: true },
+  });
+  if (registration) {
+    return {
+      type: "training_registration",
+      id: registration.id,
+      status: registration.status,
+      trainingId: registration.trainingId,
+    };
+  }
+
+  const subscription = await prisma.subscription.findUnique({
+    where: { fedapayTransactionId: transactionId },
+    select: { id: true, status: true },
+  });
+  if (subscription) return { type: "subscription", id: subscription.id, status: subscription.status };
+
+  return null;
+}
+
+async function applyStatus(subject: Subject, newStatus: "PAID" | "FAILED" | "PENDING") {
+  if (newStatus === "PENDING") return;
+
+  switch (subject.type) {
+    case "order": {
+      if (subject.status !== newStatus) {
+        await prisma.order.update({ where: { id: subject.id }, data: { status: newStatus } });
+      }
+      return;
+    }
+    case "training_registration": {
+      const mapped = newStatus === "PAID" ? "CONFIRMED" : "FAILED";
+      if (subject.status === mapped) return;
+
+      await prisma.$transaction(async (tx) => {
+        await tx.trainingRegistration.update({
+          where: { id: subject.id },
+          data: { status: mapped },
+        });
+        if (mapped === "FAILED") {
+          // Le paiement n'a pas abouti : la place réservée à l'inscription
+          // est relâchée (cahier des charges 7.4 — contrairement au stock
+          // produit, la capacité d'un atelier est trop sensible pour
+          // laisser une place bloquée par un paiement qui n'arrivera pas).
+          await tx.training.update({
+            where: { id: subject.trainingId },
+            data: { seatsRemaining: { increment: 1 } },
+          });
+        }
+      });
+      return;
+    }
+    case "subscription": {
+      if (newStatus === "PAID") {
+        await activateSubscriptionPeriod(subject.id);
+      } else if (subject.status !== "FAILED") {
+        await prisma.subscription.update({ where: { id: subject.id }, data: { status: "FAILED" } });
+      }
+      return;
+    }
+  }
+}
 
 // Server-to-server notification from FedaPay (cahier des charges 5, 7.5).
 // Never trust the webhook body for the payment status: the signature only
-// proves FedaPay sent *something*, so the status used to update the order
-// is always re-read from FedaPay's API with our own secret key.
+// proves FedaPay sent *something*, so the status used to update the order,
+// registration or subscription is always re-read from FedaPay's API with
+// our own secret key.
 export async function POST(request: NextRequest) {
   const rawBody = await request.text();
   const signature = request.headers.get("x-fedapay-signature");
@@ -48,12 +127,10 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ received: true });
   }
 
-  const order = await prisma.order.findUnique({
-    where: { fedapayTransactionId: String(transactionId) },
-  });
-  if (!order) {
+  const subject = await findSubject(String(transactionId));
+  if (!subject) {
     // Pas forcément une erreur : webhook de test FedaPay, ou transaction
-    // qui ne correspond à aucune commande de cette application.
+    // qui ne correspond à aucun objet de cette application.
     return NextResponse.json({ received: true });
   }
 
@@ -62,7 +139,8 @@ export async function POST(request: NextRequest) {
       data: {
         providerEventId: eventId,
         transactionId: String(transactionId),
-        orderId: order.id,
+        subjectType: subject.type,
+        subjectId: subject.id,
         rawPayload: payload as object,
       },
     });
@@ -85,14 +163,11 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error("[fedapay-webhook] échec de la vérification auprès de l'API FedaPay", error);
     // 500 : FedaPay retentera la livraison plus tard. On ne marque jamais
-    // une commande payée sans avoir pu la vérifier nous-mêmes.
+    // un paiement confirmé sans avoir pu le vérifier nous-mêmes.
     return NextResponse.json({ error: "verification failed" }, { status: 500 });
   }
 
-  const newStatus = mapFedapayStatusToOrderStatus(transaction.status);
-  if (newStatus !== "PENDING" && order.status !== newStatus) {
-    await prisma.order.update({ where: { id: order.id }, data: { status: newStatus } });
-  }
+  await applyStatus(subject, mapFedapayStatusToOrderStatus(transaction.status));
 
   return NextResponse.json({ received: true });
 }

@@ -43,9 +43,11 @@ contractuelles incluses d'office dans le budget (cahier des charges, section
 - Webhook (`/api/webhooks/fedapay`) : signature HMAC-SHA256 vérifiée en
   temps constant avant tout traitement, tolérance d'horodatage de 5
   minutes, idempotence via contrainte unique sur l'identifiant d'évènement
-  (`payment_events.providerEventId`). Le statut appliqué à la commande
-  vient toujours d'un nouvel appel à l'API FedaPay, jamais du contenu brut
-  du webhook.
+  (`payment_events.providerEventId`). Un même point d'entrée route vers
+  les commandes, les inscriptions aux formations et les abonnements box
+  (recherche par `fedapayTransactionId` dans les trois tables) ; le statut
+  appliqué vient toujours d'un nouvel appel à l'API FedaPay, jamais du
+  contenu brut du webhook.
 - **Non vérifié contre un vrai compte FedaPay** faute d'accès réseau et de
   clés dans cet environnement de développement — à valider avant mise en
   production (voir le livrable « test de paiement réel Mobile Money »,

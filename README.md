@@ -4,12 +4,21 @@ Plateforme web sur mesure pour la librairie ésotérique Le Griffon (Cotonou) :
 vente de produits physiques, box par abonnement et réservation de
 formations. Voir le cahier des charges V3 pour le périmètre complet.
 
-**État actuel : Phase 3 — Paiements.** Phases 1 (fondations) et 2
-(commerce) terminées. Intégration FedaPay (création de transaction,
-redirection vers la page de paiement hébergée, webhook avec vérification
-de signature et idempotence) — voir l'avertissement ci-dessous, elle n'a
-pas encore été testée contre un vrai compte FedaPay. Les formations et les
-box restent à construire (phase 4, voir section 10 du cahier des charges).
+**État actuel : Phase 4 — Formations et box.** Phases 1 (fondations), 2
+(commerce) et 3 (paiements) terminées. Calendrier des ateliers (4
+thématiques, capacité limitée, accès privé après paiement confirmé) et
+abonnements box (mensuel/trimestriel/annuel, renouvellement manuel) — voir
+section 10 du cahier des charges pour le détail des phases.
+
+> **Paiement FedaPay non testé en conditions réelles.** Cet environnement
+> de développement n'a ni accès réseau à `fedapay.com` ni compte FedaPay :
+> l'intégration (commandes, formations, box) a été écrite à partir de la
+> documentation publique et du code source du SDK officiel, mais le
+> livrable « test de paiement réel Mobile Money » (cahier des charges,
+> section 9) reste à faire avec de vraies clés sandbox. Sans
+> `FEDAPAY_SECRET_KEY`, tout fonctionne en mode dégradé : commandes,
+> inscriptions et abonnements sont créés normalement avec le statut « en
+> attente », sans paiement en ligne.
 
 > **Non testé en conditions réelles.** Cet environnement de développement
 > n'a ni accès réseau à `fedapay.com` ni compte FedaPay : l'intégration a
@@ -37,6 +46,8 @@ box restent à construire (phase 4, voir section 10 du cahier des charges).
 - [FedaPay](https://fedapay.com) en client maison (`src/lib/fedapay.ts`,
   `fetch` + `node:crypto`, zéro dépendance ajoutée) — voir « Sécurité »
   pour pourquoi pas le SDK officiel
+- `src/lib/payment-flow.ts` : flux de paiement partagé entre commandes,
+  inscriptions aux formations et abonnements box
 
 ## Démarrage local
 
@@ -47,7 +58,7 @@ cp .env.example .env
 docker compose up -d       # Postgres local
 npm install
 npx prisma migrate dev     # crée les tables
-npx prisma db seed         # catégories, ~24 produits de test, zones de livraison
+npx prisma db seed         # catégories, ~24 produits, zones de livraison, 8 formations, 3 formules box (données de test)
 npm run dev                # http://localhost:3000
 ```
 
@@ -119,6 +130,24 @@ Décisions notables pour cette phase :
   création de la commande (réservation) et n'est pas relâché faute de
   mécanisme d'expiration pour l'instant — à construire si le volume de
   commandes non payées devient un problème réel.
+- **Place de formation relâchée si le paiement échoue**, contrairement au
+  stock produit ci-dessus : la capacité d'un atelier (souvent moins de 15
+  places) est trop sensible pour laisser une place bloquée par un paiement
+  qui n'aboutira jamais (voir le webhook, cas `training_registration` /
+  `FAILED`).
+- **Pas de prélèvement automatique pour les box** : FedaPay ne confirme
+  pas techniquement son support de la récurrence (cahier des charges 7.5,
+  section 11 question 3), donc chaque période (mensuelle, trimestrielle,
+  annuelle) est payée par un geste explicite (bouton « Renouveler » sur
+  `/compte`), jamais prélevée seule. Pas de relance automatique par email
+  non plus : aucun fournisseur d'emails transactionnels n'est encore
+  configuré sur ce projet, ce serait une nouvelle dépendance méritant sa
+  propre décision plutôt qu'un choix pris au fil de l'eau.
+- **Pas de tâche planifiée (cron)** : un abonnement dont la période est
+  expirée reste affiché « Actif » avec sa date de fin (`currentPeriodEnd`)
+  jusqu'à ce que l'utilisateur renouvelle ; il n'y a pas de statut
+  distinct du type « expiré », ni de bascule automatique, faute de tâche
+  planifiée dans le projet pour l'instant.
 
 ## Déploiement
 
