@@ -55,7 +55,7 @@ export default async function FormationPage(props: PageProps<"/formation">) {
             ))}
           </select>
         </div>
-        <button type="submit" className="rounded bg-bordeaux px-4 py-1.5 text-sm font-medium text-beige">
+        <button type="submit" className="rounded border border-gold bg-bordeaux px-4 py-1.5 text-sm font-medium text-gold hover:bg-bordeaux-dark">
           Filtrer
         </button>
       </form>

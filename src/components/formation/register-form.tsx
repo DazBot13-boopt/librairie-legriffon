@@ -13,7 +13,7 @@ export function RegisterForm({ trainingId }: { trainingId: string }) {
       <button
         type="submit"
         disabled={pending}
-        className="rounded bg-bordeaux px-6 py-2.5 font-medium text-beige disabled:opacity-60"
+        className="rounded border border-gold bg-bordeaux px-6 py-2.5 font-medium text-gold disabled:opacity-60 hover:bg-bordeaux-dark"
       >
         {pending ? "Inscription…" : "S'inscrire et payer"}
       </button>

@@ -73,7 +73,7 @@ export default async function ProductPage(props: PageProps<"/produit/[slug]">) {
           />
           <button
             type="submit"
-            className="rounded bg-bordeaux px-4 py-2 font-medium text-beige"
+            className="rounded border border-gold bg-bordeaux px-4 py-2 font-medium text-gold hover:bg-bordeaux-dark"
           >
             Ajouter au panier
           </button>

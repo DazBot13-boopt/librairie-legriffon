@@ -63,7 +63,7 @@ export async function SiteHeader() {
               </Link>
               <Link
                 href="/inscription"
-                className="rounded bg-gold px-3 py-1.5 font-medium text-bordeaux-dark hover:brightness-95"
+                className="rounded border border-gold bg-bordeaux-dark px-3 py-1.5 font-medium text-gold hover:bg-gold hover:text-bordeaux-dark"
               >
                 Créer un compte
               </Link>

@@ -28,7 +28,7 @@ export function ProductCard({ product }: { product: Product }) {
             <input type="hidden" name="quantity" value="1" />
             <button
               type="submit"
-              className="rounded bg-bordeaux px-3 py-1.5 text-xs font-medium text-beige hover:bg-bordeaux-dark"
+              className="rounded border border-gold bg-bordeaux px-3 py-1.5 text-xs font-medium text-gold hover:bg-bordeaux-dark"
             >
               Ajouter au panier
             </button>

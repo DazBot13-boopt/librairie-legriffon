@@ -80,7 +80,7 @@ export default async function PanierPage() {
 
           <Link
             href="/commande"
-            className="mt-6 inline-block rounded bg-bordeaux px-6 py-2.5 font-medium text-beige"
+            className="mt-6 inline-block rounded border border-gold bg-bordeaux px-6 py-2.5 font-medium text-gold hover:bg-bordeaux-dark"
           >
             Passer commande
           </Link>

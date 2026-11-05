@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f7f1e6; /* beige clair */
-  --foreground: #2a1c1c;
-  --color-bordeaux: #8b0000;
-  --color-bordeaux-dark: #5c0000;
+  --background: #fafaff;
+  --foreground: #1e1b2e;
+  --color-bordeaux: #6b21a8;
+  --color-bordeaux-dark: #4c1d95;
   --color-gold: #d4af37;
-  --color-beige: #f7f1e6;
+  --color-beige: #ffffff;
 }
 
 @theme inline {

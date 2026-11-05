@@ -109,7 +109,7 @@ export function FilterBar({
       <div className="sm:col-span-2 lg:col-span-5">
         <button
           type="submit"
-          className="rounded bg-bordeaux px-4 py-1.5 text-sm font-medium text-beige"
+          className="rounded border border-gold bg-bordeaux px-4 py-1.5 text-sm font-medium text-gold hover:bg-bordeaux-dark"
         >
           Filtrer
         </button>

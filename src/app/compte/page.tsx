@@ -131,7 +131,7 @@ export default async function ComptePage() {
             <div className="mt-3 flex gap-3">
               <form action={renewAction}>
                 <input type="hidden" name="subscriptionId" value={subscription.id} />
-                <button type="submit" className="rounded bg-bordeaux px-4 py-1.5 text-sm font-medium text-beige">
+                <button type="submit" className="rounded border border-gold bg-bordeaux px-4 py-1.5 text-sm font-medium text-gold hover:bg-bordeaux-dark">
                   Renouveler
                 </button>
               </form>
