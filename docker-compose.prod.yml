@@ -1,0 +1,76 @@
+# Déploiement VPS. Voir DEPLOY.md pour la procédure complète.
+#
+#   cp .env.production.example .env   # puis remplir les valeurs
+#   docker compose -f docker-compose.prod.yml up -d --build
+#
+# "migrate" applique les migrations Prisma avant que "app" ne démarre, à
+# chaque déploiement (prisma migrate deploy est sans danger à rejouer :
+# il n'applique que les migrations manquantes).
+
+name: griffon
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-griffon}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Définir POSTGRES_PASSWORD dans .env}
+      POSTGRES_DB: ${POSTGRES_DB:-griffon}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-griffon} -d ${POSTGRES_DB:-griffon}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    # Jamais de "ports:" ici : la base ne doit pas être joignable depuis
+    # l'extérieur du réseau Docker (cahier des charges 7.6).
+
+  migrate:
+    build:
+      context: .
+      target: build
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-griffon}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-griffon}?schema=public
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ["npx", "prisma", "migrate", "deploy"]
+
+  app:
+    build:
+      context: .
+      target: runtime
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-griffon}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-griffon}?schema=public
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    expose:
+      - "3000"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:?Définir APP_DOMAIN dans .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+
+volumes:
+  postgres_data:
+  caddy_data:
+  caddy_config:

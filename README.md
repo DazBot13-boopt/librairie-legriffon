@@ -2,7 +2,10 @@
 
 Plateforme web sur mesure pour la librairie ésotérique Le Griffon (Cotonou) :
 vente de produits physiques, box par abonnement et réservation de
-formations. Voir le cahier des charges V3 pour le périmètre complet.
+formations. Voir
+[`docs/cahier-des-charges/`](./docs/cahier-des-charges/) pour le périmètre
+complet (V3, référence) et [`DEPLOY.md`](./DEPLOY.md) pour la mise en ligne
+sur un VPS.
 
 **État actuel : Phase 4 — Formations et box.** Phases 1 (fondations), 2
 (commerce) et 3 (paiements) terminées. Calendrier des ateliers (4
@@ -151,6 +154,7 @@ Décisions notables pour cette phase :
 
 ## Déploiement
 
-`Dockerfile` (multi-stage, utilisateur non-root, sortie `standalone`) +
-`docker-compose.yml` (Postgres local uniquement — la production vise un VPS
-dédié, voir section 5 et 7.6 du cahier des charges).
+Voir [`DEPLOY.md`](./DEPLOY.md) pour la procédure complète de mise en ligne
+sur un VPS (`docker-compose.prod.yml` + Caddy pour le HTTPS automatique —
+`docker-compose.yml` ne sert, lui, qu'à Postgres en local pour le
+développement).

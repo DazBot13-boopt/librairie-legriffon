@@ -1,0 +1,18 @@
+# Reverse proxy HTTPS pour le déploiement de production (cahier des
+# charges 7.6). Caddy obtient et renouvelle automatiquement un certificat
+# Let's Encrypt pour APP_DOMAIN — DNS doit déjà pointer vers ce serveur et
+# les ports 80/443 doivent être ouverts avant le premier démarrage.
+
+{$APP_DOMAIN} {
+	reverse_proxy app:3000
+
+	encode gzip
+
+	header {
+		# Defense in depth : l'application pose déjà ses propres en-têtes
+		# de sécurité (voir next.config.ts), ceux-ci s'appliquent même si
+		# une réponse d'erreur du proxy les contourne.
+		Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+		X-Content-Type-Options "nosniff"
+	}
+}
