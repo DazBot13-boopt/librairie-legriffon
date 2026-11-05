@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { prisma } from "@/lib/prisma";
 import { listUpcomingTrainings } from "@/lib/training";
 import { formatCfa } from "@/lib/format";
@@ -119,7 +120,15 @@ export default async function Home() {
           }} />
         </div>
         <div className="relative mx-auto max-w-5xl px-4 py-20 text-center sm:py-28">
-          <p className="text-sm font-medium uppercase tracking-[0.25em] text-gold">
+          <Image
+            src="/griffon-logo.png"
+            alt="Le Griffon"
+            width={180}
+            height={180}
+            priority
+            className="griffon-logo-intro mx-auto rounded-2xl"
+          />
+          <p className="mt-6 text-sm font-medium uppercase tracking-[0.25em] text-gold">
             Librairie ésotérique &middot; Cotonou
           </p>
           <h1 className="mt-4 text-4xl font-bold tracking-tight text-gold sm:text-5xl lg:text-6xl">
@@ -343,7 +352,7 @@ export default async function Home() {
                   href="/box"
                   className="mt-5 rounded-lg border border-gold bg-bordeaux-dark px-4 py-2.5 text-sm font-semibold text-gold transition hover:bg-gold hover:text-bordeaux-dark"
                 >
-                  S'abonner
+                  S&apos;abonner
                 </Link>
               </div>
             ))}
