@@ -26,9 +26,12 @@ body {
   font-family: var(--font-sans), system-ui, sans-serif;
 }
 
-/* Animation d'ouverture du logo sur la page d'accueil : apparition puis
-   lévitation douce. Désactivée si l'utilisateur préfère moins
-   d'animations (accessibilité). */
+/* Entrée en scène de la vidéo du logo sur la page d'accueil : la vidéo
+   elle-même porte déjà toute l'animation (ailes, étincelles), donc on se
+   contente d'un fondu + légère montée à l'arrivée sur la page, sans rien
+   d'autre en continu par-dessus. Désactivée si l'utilisateur préfère
+   moins d'animations (accessibilité) : la vidéo apparaît directement,
+   figée sur son poster tant qu'elle n'est pas chargée. */
 @keyframes griffon-entrance {
   0% {
     opacity: 0;
@@ -43,38 +46,15 @@ body {
   }
 }
 
-@keyframes griffon-glow {
-  0%,
-  100% {
-    filter: drop-shadow(0 0 18px rgba(212, 175, 55, 0.35));
-  }
-  50% {
-    filter: drop-shadow(0 0 34px rgba(212, 175, 55, 0.6));
-  }
-}
-
-@keyframes griffon-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
 .griffon-logo-intro {
   opacity: 0;
-  animation:
-    griffon-entrance 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both,
-    griffon-float 6s ease-in-out 1.2s infinite,
-    griffon-glow 4s ease-in-out 1.2s infinite;
+  filter: drop-shadow(0 0 24px rgba(212, 175, 55, 0.4));
+  animation: griffon-entrance 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .griffon-logo-intro {
     opacity: 1;
     animation: none;
-    filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.4));
   }
 }

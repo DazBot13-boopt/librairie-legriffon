@@ -1,9 +1,9 @@
 import Link from "next/link";
-import Image from "next/image";
 import { prisma } from "@/lib/prisma";
 import { listUpcomingTrainings } from "@/lib/training";
 import { formatCfa } from "@/lib/format";
 import { addToCartAction } from "@/app/panier/actions";
+import { HeroVideo } from "@/components/home/hero-video";
 
 const PILIERS = [
   {
@@ -120,14 +120,7 @@ export default async function Home() {
           }} />
         </div>
         <div className="relative mx-auto max-w-5xl px-4 py-20 text-center sm:py-28">
-          <Image
-            src="/griffon-logo.png"
-            alt="Le Griffon"
-            width={180}
-            height={180}
-            priority
-            className="griffon-logo-intro mx-auto rounded-2xl"
-          />
+          <HeroVideo />
           <p className="mt-6 text-sm font-medium uppercase tracking-[0.25em] text-gold">
             Librairie ésotérique &middot; Cotonou
           </p>
