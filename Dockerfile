@@ -11,6 +11,11 @@ FROM base AS build
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN npx prisma generate
+# Placeholders de build uniquement : next build importe le code serveur
+# (validation env au chargement des modules) mais les vraies valeurs sont
+# fournies au runtime par la plateforme. Aucune connexion n'est faite.
+ENV SESSION_SECRET=build-time-placeholder-not-a-real-secret \
+    DATABASE_URL=postgresql://build:build@localhost:5432/build
 RUN npm run build
 
 FROM base AS runtime
