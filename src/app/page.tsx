@@ -80,6 +80,9 @@ const PILIERS = [
 
 const THEME_LABEL: Record<string, string> = {
   KABBALE: "Kabbale",
+  ANGEOLOGIE: "Angéologie",
+  ASTROLOGIE: "Astrologie",
+  NUMEROLOGIE: "Numérologie",
   GNOSE: "Gnose",
   PHILOSOPHIE: "Philosophie",
   ALCHIMIE: "Alchimie",

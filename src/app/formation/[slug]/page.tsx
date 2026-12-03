@@ -5,6 +5,9 @@ import { RegisterForm } from "@/components/formation/register-form";
 
 const THEME_LABEL: Record<string, string> = {
   KABBALE: "Kabbale pratique",
+  ANGEOLOGIE: "Angéologie",
+  ASTROLOGIE: "Astrologie",
+  NUMEROLOGIE: "Numérologie",
   GNOSE: "Gnose",
   PHILOSOPHIE: "Philosophie ésotérique",
   ALCHIMIE: "Alchimie",

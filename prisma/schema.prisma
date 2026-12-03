@@ -245,6 +245,9 @@ model OrderItem {
 // Thématiques de la Formation spirituelle (4.4).
 enum TrainingTheme {
   KABBALE
+  ANGEOLOGIE
+  ASTROLOGIE
+  NUMEROLOGIE
   GNOSE
   PHILOSOPHIE
   ALCHIMIE

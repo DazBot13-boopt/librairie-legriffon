@@ -54,30 +54,109 @@ const LIBRAIRIE: CategorySeed[] = [
     ],
   },
   {
-    slug: "tarot-oracles",
-    name: "Tarot & Oracles",
+    slug: "kabbale",
+    name: "Kabbale",
     order: 2,
     products: [
       {
-        slug: "tarot-de-marseille-jeu-et-livret",
-        name: "Tarot de Marseille — jeu et livret",
-        description: "Jeu de 78 cartes avec livret d'interprétation en français.",
-        priceCfa: 8500,
-        stock: 15,
+        slug: "arbre-de-vie-initiation",
+        name: "L'arbre de vie, initiation",
+        description:
+          "Découverte des dix sephiroth et des sentiers de l'arbre de vie.",
+        priceCfa: 8000,
+        stock: 10,
+        author: "F. Houinsou",
       },
       {
-        slug: "oracle-des-ancetres",
-        name: "Oracle des ancêtres",
-        description: "44 cartes illustrées pour la consultation et la méditation.",
-        priceCfa: 7500,
+        slug: "kabbale-pratique-manuel",
+        name: "Manuel de kabbale pratique",
+        description:
+          "Exercices et applications concrètes de la kabbale au quotidien.",
+        priceCfa: 9500,
+        stock: 7,
+        author: "F. Houinsou",
+      },
+    ],
+  },
+  {
+    slug: "numerologie",
+    name: "Numérologie",
+    order: 3,
+    products: [
+      {
+        slug: "nombres-et-destinee",
+        name: "Les nombres et la destinée",
+        description:
+          "Calculer et interpréter son chemin de vie et ses cycles personnels.",
+        priceCfa: 5500,
+        stock: 14,
+        author: "N. Agbessi",
+      },
+      {
+        slug: "numerologie-kabbalistique",
+        name: "Numérologie kabbalistique",
+        description:
+          "La guematria et la symbolique des nombres dans la tradition hébraïque.",
+        priceCfa: 7000,
+        stock: 8,
+        author: "N. Agbessi",
+      },
+    ],
+  },
+  {
+    slug: "angeologie",
+    name: "Angéologie",
+    order: 4,
+    products: [
+      {
+        slug: "les-72-anges-de-la-kabbale",
+        name: "Les 72 anges de la kabbale",
+        description:
+          "Présentation des 72 anges, de leurs attributs et de leurs invocations.",
+        priceCfa: 9000,
+        stock: 9,
+        author: "A. Dossou",
+      },
+      {
+        slug: "communiquer-avec-son-ange-gardien",
+        name: "Communiquer avec son ange gardien",
+        description:
+          "Méthodes de méditation et de prière pour entrer en relation avec son ange.",
+        priceCfa: 6000,
+        stock: 11,
+        author: "A. Dossou",
+      },
+    ],
+  },
+  {
+    slug: "tarot-divination",
+    name: "Tarot & Divination",
+    order: 5,
+    products: [
+      {
+        slug: "tarot-de-marseille-apprentissage",
+        name: "Apprendre le tarot de Marseille",
+        description:
+          "Méthode complète d'interprétation des 78 lames, avec exemples de tirages.",
+        priceCfa: 6500,
+        stock: 13,
+        author: "F. Houinsou",
+      },
+      {
+        slug: "art-de-la-divination",
+        name: "L'art de la divination",
+        description:
+          "Panorama des arts divinatoires : tarot, géomancie, radiesthésie.",
+        priceCfa: 5800,
         stock: 10,
+        author: "F. Houinsou",
       },
     ],
   },
   {
     slug: "rituels-magie",
     name: "Rituels & Magie",
-    order: 3,
+    order: 6,
     products: [
       {
         slug: "grand-livre-des-rituels-de-protection",
@@ -97,18 +176,106 @@ const LIBRAIRIE: CategorySeed[] = [
       },
     ],
   },
+];
+
+const DIETETIQUE: CategorySeed[] = [
   {
-    slug: "bougies-encens",
-    name: "Bougies & Encens",
+    slug: "potions",
+    name: "Potions",
+    order: 1,
+    products: [
+      {
+        slug: "potion-de-protection",
+        name: "Potion de protection",
+        description:
+          "Préparation traditionnelle à base de plantes pour la protection spirituelle.",
+        priceCfa: 4500,
+        stock: 15,
+      },
+      {
+        slug: "potion-de-purification",
+        name: "Potion de purification",
+        description:
+          "Potion rituelle de purification personnelle et de l'habitat.",
+        priceCfa: 4000,
+        stock: 18,
+      },
+    ],
+  },
+  {
+    slug: "parfums-rituels",
+    name: "Parfums rituels",
+    order: 2,
+    products: [
+      {
+        slug: "parfum-dattraction",
+        name: "Parfum d'attraction",
+        description:
+          "Parfum rituel composé pour favoriser l'attraction et la sympathie.",
+        priceCfa: 5000,
+        stock: 12,
+      },
+      {
+        slug: "parfum-de-prosperite",
+        name: "Parfum de prospérité",
+        description:
+          "Parfum rituel aux essences traditionnelles de prospérité.",
+        priceCfa: 5500,
+        stock: 10,
+      },
+    ],
+  },
+  {
+    slug: "lotions",
+    name: "Lotions",
+    order: 3,
+    products: [
+      {
+        slug: "lotion-de-purification",
+        name: "Lotion de purification",
+        description:
+          "Lotion corporelle rituelle pour les purifications quotidiennes.",
+        priceCfa: 3500,
+        stock: 20,
+      },
+      {
+        slug: "lotion-de-chance",
+        name: "Lotion de chance",
+        description:
+          "Lotion traditionnelle préparée pour attirer la chance.",
+        priceCfa: 3800,
+        stock: 16,
+      },
+    ],
+  },
+  {
+    slug: "huiles-essentielles",
+    name: "Huiles essentielles",
     order: 4,
     products: [
       {
-        slug: "bougie-rituelle-doree",
-        name: "Bougie rituelle dorée",
-        description: "Bougie de cire naturelle pour rituels de prospérité.",
-        priceCfa: 2500,
-        stock: 30,
+        slug: "huile-essentielle-de-lavande",
+        name: "Huile essentielle de lavande (10ml)",
+        description:
+          "Huile essentielle pure de lavande, apaisement et purification.",
+        priceCfa: 3000,
+        stock: 25,
       },
+      {
+        slug: "huile-essentielle-dylang-ylang",
+        name: "Huile essentielle d'ylang-ylang (10ml)",
+        description:
+          "Huile essentielle d'ylang-ylang, harmonie et attraction.",
+        priceCfa: 3500,
+        stock: 20,
+      },
+    ],
+  },
+  {
+    slug: "encens",
+    name: "Encens",
+    order: 5,
+    products: [
       {
         slug: "encens-sauge-blanche",
         name: "Encens sauge blanche",
@@ -116,94 +283,36 @@ const LIBRAIRIE: CategorySeed[] = [
         priceCfa: 1800,
         stock: 40,
       },
-    ],
-  },
-  {
-    slug: "pierres-cristaux",
-    name: "Pierres & Cristaux",
-    order: 5,
-    products: [
       {
-        slug: "améthyste-brute",
-        name: "Améthyste brute",
-        description: "Pierre brute d'améthyste, pièce unique.",
-        priceCfa: 4000,
-        stock: 18,
-      },
-      {
-        slug: "quartz-rose-poli",
-        name: "Quartz rose poli",
-        description: "Galet de quartz rose poli, format de poche.",
-        priceCfa: 3000,
-        stock: 25,
-      },
-    ],
-  },
-];
-
-const DIETETIQUE: CategorySeed[] = [
-  {
-    slug: "livres-bien-etre",
-    name: "Livres de bien-être",
-    order: 1,
-    products: [
-      {
-        slug: "alimentation-vivante-guide",
-        name: "L'alimentation vivante, guide pratique",
-        description: "Principes et recettes de l'alimentation vivante.",
-        priceCfa: 5500,
-        stock: 10,
-        author: "N. Agbessi",
-      },
-      {
-        slug: "respirer-pour-se-recentrer",
-        name: "Respirer pour se recentrer",
-        description: "Exercices de respiration pour la gestion du stress.",
-        priceCfa: 4500,
-        stock: 14,
-        author: "N. Agbessi",
+        slug: "encens-oliban-en-grains",
+        name: "Encens oliban en grains (100g)",
+        description:
+          "Résine d'oliban pure pour fumigations rituelles.",
+        priceCfa: 2500,
+        stock: 30,
       },
     ],
   },
   {
-    slug: "plantes-medicinales",
-    name: "Plantes médicinales",
-    order: 2,
+    slug: "herbes-plantes",
+    name: "Herbes & Plantes",
+    order: 6,
     products: [
       {
-        slug: "moringa-seche-100g",
-        name: "Moringa séché (100g)",
-        description: "Feuilles de moringa séchées, origine locale.",
+        slug: "herbes-de-protection-melange",
+        name: "Mélange d'herbes de protection (50g)",
+        description:
+          "Mélange traditionnel de plantes de protection séchées.",
         priceCfa: 2000,
-        stock: 35,
-      },
-      {
-        slug: "tisane-gingembre-citronnelle",
-        name: "Tisane gingembre & citronnelle",
-        description: "Mélange de plantes locales, boîte de 20 sachets.",
-        priceCfa: 2200,
         stock: 28,
       },
-    ],
-  },
-  {
-    slug: "nutrition-naturelle",
-    name: "Nutrition naturelle",
-    order: 3,
-    products: [
       {
-        slug: "miel-brut-250ml",
-        name: "Miel brut non pasteurisé (250ml)",
-        description: "Miel local non pasteurisé.",
-        priceCfa: 3500,
-        stock: 20,
-      },
-      {
-        slug: "huile-de-coco-vierge-250ml",
-        name: "Huile de coco vierge (250ml)",
-        description: "Huile de coco pressée à froid, usage alimentaire.",
-        priceCfa: 3000,
-        stock: 22,
+        slug: "herbes-de-prosperite-melange",
+        name: "Mélange d'herbes de prospérité (50g)",
+        description:
+          "Plantes séchées sélectionnées pour les rituels de prospérité.",
+        priceCfa: 2000,
+        stock: 26,
       },
     ],
   },
@@ -382,7 +491,14 @@ type TrainingSeed = {
   slug: string;
   title: string;
   description: string;
-  theme: "KABBALE" | "GNOSE" | "PHILOSOPHIE" | "ALCHIMIE";
+  theme:
+    | "KABBALE"
+    | "ANGEOLOGIE"
+    | "ASTROLOGIE"
+    | "NUMEROLOGIE"
+    | "GNOSE"
+    | "PHILOSOPHIE"
+    | "ALCHIMIE";
   mode: "PRESENTIEL" | "DISTANCE" | "HYBRIDE";
   priceCfa: number;
   startAt: Date;
@@ -421,78 +537,79 @@ const TRAININGS: TrainingSeed[] = [
     location: LIBRAIRIE_ADDRESS,
   },
   {
-    slug: "gnose-textes-fondateurs",
-    title: "Gnose — lecture des textes fondateurs",
-    description: "Étude commentée d'extraits de la bibliothèque de Nag Hammadi.",
-    theme: "GNOSE",
-    mode: "DISTANCE",
-    priceCfa: 12000,
-    startAt: daysFromNow(14, 19),
-    durationMin: 120,
-    capacity: 20,
-    remoteLink: "https://meet.example.com/griffon-gnose-14",
-  },
-  {
-    slug: "gnose-pratiques-contemplatives",
-    title: "Gnose — pratiques contemplatives",
-    description: "Exercices de contemplation issus de la tradition gnostique.",
-    theme: "GNOSE",
+    slug: "angeologie-decouverte",
+    title: "Angéologie — découverte des 72 anges",
+    description: "Introduction à la hiérarchie angélique et aux 72 anges de la kabbale.",
+    theme: "ANGEOLOGIE",
     mode: "HYBRIDE",
     priceCfa: 14000,
-    startAt: daysFromNow(31, 17),
+    startAt: daysFromNow(12, 18),
     durationMin: 120,
     capacity: 15,
     location: LIBRAIRIE_ADDRESS,
-    remoteLink: "https://meet.example.com/griffon-gnose-31",
+    remoteLink: "https://meet.example.com/griffon-ang-12",
   },
   {
-    slug: "philosophie-esoterique-courants",
-    title: "Philosophie ésotérique — grands courants",
-    description: "Panorama des courants ésotériques occidentaux du XIXe siècle à nos jours.",
-    theme: "PHILOSOPHIE",
-    mode: "PRESENTIEL",
-    priceCfa: 10000,
-    startAt: daysFromNow(7, 18),
-    durationMin: 120,
-    capacity: 18,
-    location: LIBRAIRIE_ADDRESS,
-  },
-  {
-    slug: "philosophie-esoterique-hermetisme",
-    title: "Philosophie ésotérique — l'hermétisme",
-    description: "Le Corpus Hermeticum et son influence sur la pensée occidentale.",
-    theme: "PHILOSOPHIE",
+    slug: "angeologie-invocations",
+    title: "Angéologie — invocations et prières",
+    description: "Pratique des invocations angéliques et des temps de prière associés.",
+    theme: "ANGEOLOGIE",
     mode: "DISTANCE",
-    priceCfa: 11000,
-    startAt: daysFromNow(21, 19),
+    priceCfa: 16000,
+    startAt: daysFromNow(28, 19),
     durationMin: 120,
-    capacity: 25,
-    remoteLink: "https://meet.example.com/griffon-philo-21",
+    capacity: 20,
+    remoteLink: "https://meet.example.com/griffon-ang-28",
   },
   {
-    slug: "alchimie-symbolisme",
-    title: "Alchimie — initiation au symbolisme",
-    description: "Lecture des principaux symboles alchimiques et de leur signification.",
-    theme: "ALCHIMIE",
+    slug: "astrologie-theme-natal",
+    title: "Astrologie — lecture du thème natal",
+    description: "Apprendre à dresser et interpréter un thème natal : signes, maisons, aspects.",
+    theme: "ASTROLOGIE",
+    mode: "HYBRIDE",
+    priceCfa: 15000,
+    startAt: daysFromNow(14, 17),
+    durationMin: 150,
+    capacity: 12,
+    location: LIBRAIRIE_ADDRESS,
+    remoteLink: "https://meet.example.com/griffon-astro-14",
+  },
+  {
+    slug: "astrologie-transits",
+    title: "Astrologie — transits et prévisions",
+    description: "Étude des transits planétaires et de leur utilisation en prévision.",
+    theme: "ASTROLOGIE",
     mode: "PRESENTIEL",
-    priceCfa: 16000,
-    startAt: daysFromNow(17, 17),
+    priceCfa: 17000,
+    startAt: daysFromNow(35, 17),
     durationMin: 150,
     capacity: 10,
     location: LIBRAIRIE_ADDRESS,
   },
   {
-    slug: "alchimie-pratiques-spagyriques",
-    title: "Alchimie — pratiques spagyriques",
-    description: "Introduction aux préparations spagyriques à base de plantes.",
-    theme: "ALCHIMIE",
+    slug: "numerologie-fondements",
+    title: "Numérologie — fondements",
+    description: "Les nombres de base : chemin de vie, expression, cycles personnels.",
+    theme: "NUMEROLOGIE",
+    mode: "DISTANCE",
+    priceCfa: 12000,
+    startAt: daysFromNow(9, 19),
+    durationMin: 120,
+    capacity: 20,
+    remoteLink: "https://meet.example.com/griffon-num-9",
+  },
+  {
+    slug: "numerologie-kabbalistique-atelier",
+    title: "Numérologie kabbalistique",
+    description: "La guematria appliquée : analyser les noms et les dates selon la tradition.",
+    theme: "NUMEROLOGIE",
     mode: "HYBRIDE",
-    priceCfa: 20000,
-    startAt: daysFromNow(38, 17),
-    durationMin: 180,
-    capacity: 8,
+    priceCfa: 15000,
+    startAt: daysFromNow(31, 17),
+    durationMin: 150,
+    capacity: 12,
     location: LIBRAIRIE_ADDRESS,
-    remoteLink: "https://meet.example.com/griffon-alchimie-38",
+    remoteLink: "https://meet.example.com/griffon-num-31",
   },
 ];
 
@@ -567,7 +684,56 @@ async function seedBoxPlans() {
   }
 }
 
+// Supprime les entrées d'anciennes versions du seed (renommages de
+// catégories, produits et ateliers retirés) : l'upsert seul ne nettoie pas ce
+// qui n'existe plus dans la liste. En cas de contrainte FK (produit déjà
+// commandé), l'entrée est conservée et le seed continue.
+async function pruneStaleEntries() {
+  const catalog = [...LIBRAIRIE, ...DIETETIQUE, ...FOURNITURES];
+  const keptCategorySlugs = catalog.map((c) => c.slug);
+  const keptProductSlugs = catalog.flatMap((c) => c.products.map((p) => p.slug));
+  const keptTrainingSlugs = TRAININGS.map((t) => t.slug);
+
+  const staleCategories = await prisma.category.findMany({
+    where: { slug: { notIn: keptCategorySlugs } },
+    select: { id: true, slug: true },
+  });
+  for (const cat of staleCategories) {
+    try {
+      await prisma.product.deleteMany({ where: { categoryId: cat.id } });
+      await prisma.category.delete({ where: { id: cat.id } });
+    } catch {
+      console.warn(`Catégorie conservée (liée à des commandes) : ${cat.slug}`);
+    }
+  }
+
+  const staleProducts = await prisma.product.findMany({
+    where: { slug: { notIn: keptProductSlugs } },
+    select: { id: true, slug: true },
+  });
+  for (const product of staleProducts) {
+    try {
+      await prisma.product.delete({ where: { id: product.id } });
+    } catch {
+      console.warn(`Produit conservé (lié à des commandes) : ${product.slug}`);
+    }
+  }
+
+  const staleTrainings = await prisma.training.findMany({
+    where: { slug: { notIn: keptTrainingSlugs } },
+    select: { id: true, slug: true },
+  });
+  for (const training of staleTrainings) {
+    try {
+      await prisma.training.delete({ where: { id: training.id } });
+    } catch {
+      console.warn(`Formation conservée (liée à des inscriptions) : ${training.slug}`);
+    }
+  }
+}
+
 async function main() {
+  await pruneStaleEntries();
   await seedSection("LIBRAIRIE", LIBRAIRIE);
   await seedSection("DIETETIQUE", DIETETIQUE);
   await seedSection("FOURNITURES", FOURNITURES);
