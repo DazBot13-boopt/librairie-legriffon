@@ -50,7 +50,7 @@ export async function CatalogSection({
                 {category.name}
               </h2>
               <p className="mt-1 text-sm text-foreground/60 group-hover:text-beige/80">
-                {category._count.products} article{category._count.products > 1 ? "s" : ""}
+                {category.productCount} article{category.productCount > 1 ? "s" : ""}
               </p>
             </Link>
           ))}

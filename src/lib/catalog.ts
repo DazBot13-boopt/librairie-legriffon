@@ -34,10 +34,24 @@ export function parseCatalogFilters(
 }
 
 export async function getCategoriesForSection(section: Section) {
-  return prisma.category.findMany({
-    where: { section },
-    orderBy: { order: "asc" },
-  });
+  const [categories, counts] = await Promise.all([
+    prisma.category.findMany({
+      where: { section },
+      orderBy: { order: "asc" },
+    }),
+    prisma.product.groupBy({
+      by: ["categoryId"],
+      where: { isActive: true, category: { section } },
+      _count: { _all: true },
+    }),
+  ]);
+  const countByCategory = new Map(
+    counts.map((count) => [count.categoryId, count._count._all]),
+  );
+  return categories.map((category) => ({
+    ...category,
+    productCount: countByCategory.get(category.id) ?? 0,
+  }));
 }
 
 export async function getProductsForSection(
