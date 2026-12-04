@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth";
-import { getCartItemCount } from "@/lib/cart";
 import { logoutAction } from "@/app/(auth)/actions";
 import { NavPillars } from "@/components/nav-pillars";
 
@@ -12,11 +11,7 @@ const PILIERS = [
 ];
 
 export async function SiteHeader() {
-  const [user, cartCount] = await Promise.all([
-    getCurrentUser(),
-    getCartItemCount(),
-  ]);
-  const cartLabel = `Panier${cartCount > 0 ? ` (${cartCount})` : ""}`;
+  const user = await getCurrentUser();
 
   return (
     <header className="bg-bordeaux text-beige">
@@ -29,12 +24,6 @@ export async function SiteHeader() {
 
           <div className="hidden items-center gap-2 md:flex">
             <NavPillars items={PILIERS} />
-            <Link
-              href="/panier"
-              className="whitespace-nowrap rounded border border-gold/60 px-2 py-1.5 text-xs font-medium text-gold hover:bg-bordeaux-dark sm:px-3 sm:py-2 sm:text-sm"
-            >
-              {cartLabel}
-            </Link>
           </div>
 
           <div className="flex items-center gap-3 text-xs sm:gap-4 sm:text-sm">
@@ -72,12 +61,6 @@ export async function SiteHeader() {
         <div className="-mx-4 overflow-x-auto px-4 pb-1 pt-2 md:hidden">
           <div className="flex items-center gap-2">
             <NavPillars items={PILIERS} />
-            <Link
-              href="/panier"
-              className="whitespace-nowrap rounded border border-gold/60 px-2 py-1.5 text-xs font-medium text-gold hover:bg-bordeaux-dark sm:px-3 sm:py-2 sm:text-sm"
-            >
-              {cartLabel}
-            </Link>
           </div>
         </div>
       </div>

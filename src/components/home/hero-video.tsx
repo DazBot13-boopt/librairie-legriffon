@@ -23,8 +23,8 @@ export function HeroVideo() {
   return (
     <video
       ref={videoRef}
-      src="/griffon-hero.mp4"
-      poster="/griffon-logo.png"
+      src="/griffon-hero-v2.mp4"
+      poster="/griffon-hero-poster.jpg"
       autoPlay
       muted
       loop
