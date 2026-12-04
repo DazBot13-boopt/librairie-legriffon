@@ -3,7 +3,6 @@ import { getCurrentUser } from "@/lib/auth";
 import { logoutAction } from "@/app/(auth)/actions";
 import { getCartItemCount } from "@/lib/cart";
 import { NavPillars } from "@/components/nav-pillars";
-import { MobileNav } from "@/components/mobile-nav";
 
 const PILIERS = [
   { href: "/librairie", label: "Librairie" },
@@ -20,73 +19,57 @@ export async function SiteHeader() {
   ]);
 
   const cartLabel = `Panier${cartCount > 0 ? ` (${cartCount})` : ""}`;
-  const accountLinks = user
-    ? [
-        { href: "/compte", label: "Mon compte" },
-        ...(user.role === "ADMIN"
-          ? [{ href: "/admin", label: "Administration" }]
-          : []),
-      ]
-    : [
-        { href: "/connexion", label: "Connexion" },
-        { href: "/inscription", label: "Créer un compte" },
-      ];
-
-  const mobileItems = [
-    ...PILIERS,
-    { href: "/panier", label: cartLabel },
-    ...accountLinks,
-  ];
 
   return (
-    <header className="relative bg-bordeaux text-beige">
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4">
-        <Link href="/" className="text-xl font-semibold tracking-wide text-gold">
-          Le Griffon
-        </Link>
-
-        {/* Navigation bureau */}
-        <div className="hidden items-center gap-4 text-sm md:flex">
-          <NavPillars items={PILIERS} />
-          <Link href="/panier" className="hover:text-gold">
-            {cartLabel}
+    <header className="bg-bordeaux text-beige">
+      <div className="mx-auto max-w-5xl px-4 pt-3">
+        {/* Ligne principale : logo + compte/panier, identique mobile et bureau */}
+        <div className="flex items-center justify-between gap-3">
+          <Link href="/" className="text-lg font-semibold tracking-wide text-gold sm:text-xl">
+            Le Griffon
           </Link>
-          {user ? (
-            <>
-              <Link href="/compte" className="hover:text-gold">
-                Mon compte
-              </Link>
-              {user.role === "ADMIN" && (
-                <Link href="/admin" className="hover:text-gold">
-                  Administration
+
+          <div className="flex items-center gap-3 text-xs sm:gap-4 sm:text-sm">
+            <Link href="/panier" className="hover:text-gold">
+              {cartLabel}
+            </Link>
+            {user ? (
+              <>
+                <Link href="/compte" className="hover:text-gold">
+                  Mon compte
                 </Link>
-              )}
-              <form action={logoutAction}>
-                <button type="submit" className="hover:text-gold">
-                  Déconnexion
-                </button>
-              </form>
-            </>
-          ) : (
-            <>
-              <Link href="/connexion" className="hover:text-gold">
-                Connexion
-              </Link>
-              <Link
-                href="/inscription"
-                className="rounded border border-gold bg-bordeaux-dark px-3 py-1.5 font-medium text-gold hover:bg-gold hover:text-bordeaux-dark"
-              >
-                Créer un compte
-              </Link>
-            </>
-          )}
+                {user.role === "ADMIN" && (
+                  <Link href="/admin" className="hover:text-gold">
+                    Administration
+                  </Link>
+                )}
+                <form action={logoutAction}>
+                  <button type="submit" className="hover:text-gold">
+                    Déconnexion
+                  </button>
+                </form>
+              </>
+            ) : (
+              <>
+                <Link href="/connexion" className="hover:text-gold">
+                  Connexion
+                </Link>
+                <Link
+                  href="/inscription"
+                  className="rounded border border-gold bg-bordeaux-dark px-2 py-1 font-medium text-gold hover:bg-gold hover:text-bordeaux-dark sm:px-3 sm:py-1.5"
+                >
+                  Créer un compte
+                </Link>
+              </>
+            )}
+          </div>
         </div>
 
-        {/* Navigation mobile (menu hamburger) */}
-        <MobileNav
-          items={mobileItems}
-          logoutAction={user ? logoutAction : undefined}
-        />
+        {/* Rubriques : toujours visibles. Sur mobile, bandeau compact à
+            défilement horizontal ; sur bureau, ligne classique. */}
+        <div className="-mx-4 overflow-x-auto px-4 pb-3 pt-2 md:mx-0 md:px-0">
+          <NavPillars items={PILIERS} />
+        </div>
       </div>
     </header>
   );

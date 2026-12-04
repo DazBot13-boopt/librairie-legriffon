@@ -11,18 +11,18 @@ export function NavPillars({
   const pathname = usePathname();
 
   return (
-    <nav className="flex flex-wrap items-center gap-2 text-sm">
+    <nav className="flex flex-nowrap items-center gap-1.5 text-xs sm:gap-2 sm:text-sm">
       {items.map((item) => {
         const active = pathname.startsWith(item.href);
         return (
           <Link
             key={item.href}
             href={item.href}
-            className={
+            className={`whitespace-nowrap rounded px-2.5 py-1.5 ${
               active
-                ? "rounded border border-gold bg-bordeaux-dark px-2.5 py-1 font-medium text-gold"
-                : "px-2.5 py-1 hover:text-gold"
-            }
+                ? "border border-gold bg-bordeaux-dark font-medium text-gold"
+                : "text-beige hover:text-gold"
+            }`}
           >
             {item.label}
           </Link>
