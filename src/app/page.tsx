@@ -122,7 +122,7 @@ export default async function Home() {
               "radial-gradient(circle at 20% 50%, var(--color-gold) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(255,255,255,0.3) 0%, transparent 40%)",
           }} />
         </div>
-        <div className="relative mx-auto max-w-5xl px-4 py-20 text-center sm:py-28">
+        <div className="relative mx-auto max-w-5xl px-4 py-10 text-center sm:py-14">
           <HeroVideo />
           <p className="mt-6 text-sm font-medium uppercase tracking-[0.25em] text-gold">
             Librairie ésotérique &middot; Cotonou

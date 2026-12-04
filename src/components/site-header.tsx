@@ -15,12 +15,16 @@ export async function SiteHeader() {
 
   return (
     <header className="bg-bordeaux text-beige">
-      <div className="mx-auto max-w-5xl px-4 pt-3">
-        {/* Ligne principale : logo + compte/panier, identique mobile et bureau */}
+      <div className="mx-auto max-w-5xl px-4 py-3">
+        {/* Ligne principale : logo + rubriques (bureau) + compte */}
         <div className="flex items-center justify-between gap-3">
           <Link href="/" className="whitespace-nowrap text-lg font-semibold tracking-wide text-gold sm:text-xl">
             Le Griffon
           </Link>
+
+          <div className="hidden md:block">
+            <NavPillars items={PILIERS} />
+          </div>
 
           <div className="flex items-center gap-3 text-xs sm:gap-4 sm:text-sm">
             {user ? (
@@ -52,9 +56,9 @@ export async function SiteHeader() {
           </div>
         </div>
 
-        {/* Rubriques : toujours visibles. Sur mobile, bandeau compact à
-            défilement horizontal ; sur bureau, ligne classique. */}
-        <div className="-mx-4 overflow-x-auto px-4 pb-4 pt-3 md:mx-0 md:px-0">
+        {/* Rubriques visibles sur mobile : bandeau compact à défilement
+            horizontal. Sur bureau elles sont dans la ligne principale. */}
+        <div className="-mx-4 overflow-x-auto px-4 pb-1 pt-2 md:hidden">
           <NavPillars items={PILIERS} />
         </div>
       </div>
