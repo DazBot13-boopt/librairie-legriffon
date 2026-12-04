@@ -3,7 +3,7 @@ import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { getProductBySlug } from "@/lib/catalog";
 import { formatCfa } from "@/lib/format";
-import { addToCartAction } from "@/app/panier/actions";
+import { AddToCartForm } from "@/components/catalog/add-to-cart-form";
 
 const SECTION_PATH: Record<string, string> = {
   LIBRAIRIE: "/librairie",
@@ -57,27 +57,9 @@ export default async function ProductPage(props: PageProps<"/produit/[slug]">) {
       </div>
 
       {!outOfStock && (
-        <form action={addToCartAction} className="mt-6 flex items-center gap-3">
-          <input type="hidden" name="productId" value={product.id} />
-          <label htmlFor="quantity" className="text-sm">
-            Quantité
-          </label>
-          <input
-            id="quantity"
-            name="quantity"
-            type="number"
-            min={1}
-            max={product.stock}
-            defaultValue={1}
-            className="w-20 rounded border border-bordeaux/30 px-2 py-1.5"
-          />
-          <button
-            type="submit"
-            className="rounded border border-gold bg-bordeaux px-4 py-2 font-medium text-gold hover:bg-bordeaux-dark"
-          >
-            Ajouter au panier
-          </button>
-        </form>
+        <div className="mt-6">
+          <AddToCartForm productId={product.id} showQuantity maxStock={product.stock} />
+        </div>
       )}
 
       {related.length > 0 && (

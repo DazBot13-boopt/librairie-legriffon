@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { formatCfa } from "@/lib/format";
-import { addToCartAction } from "@/app/panier/actions";
+import { AddToCartForm } from "@/components/catalog/add-to-cart-form";
 import type { Product } from "@/generated/prisma/client";
 
 export function ProductCard({ product }: { product: Product }) {
@@ -23,16 +23,7 @@ export function ProductCard({ product }: { product: Product }) {
         {outOfStock ? (
           <span className="text-xs text-foreground/50">Rupture de stock</span>
         ) : (
-          <form action={addToCartAction}>
-            <input type="hidden" name="productId" value={product.id} />
-            <input type="hidden" name="quantity" value="1" />
-            <button
-              type="submit"
-              className="rounded border border-gold bg-bordeaux px-3 py-1.5 text-xs font-medium text-gold hover:bg-bordeaux-dark"
-            >
-              Ajouter au panier
-            </button>
-          </form>
+<AddToCartForm productId={product.id} compact />
         )}
       </div>
     </div>

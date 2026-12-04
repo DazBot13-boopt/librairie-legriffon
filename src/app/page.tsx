@@ -2,7 +2,7 @@ import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { listUpcomingTrainings } from "@/lib/training";
 import { formatCfa } from "@/lib/format";
-import { addToCartAction } from "@/app/panier/actions";
+import { AddToCartForm } from "@/components/catalog/add-to-cart-form";
 import { HeroVideo } from "@/components/home/hero-video";
 
 const PILIERS = [
@@ -226,16 +226,7 @@ export default async function Home() {
                   <span className="font-semibold text-gold">
                     {formatCfa(product.priceCfa)}
                   </span>
-                  <form action={addToCartAction}>
-                    <input type="hidden" name="productId" value={product.id} />
-                    <input type="hidden" name="quantity" value="1" />
-                    <button
-                      type="submit"
-                      className="rounded-lg border border-gold bg-bordeaux px-4 py-2 text-xs font-medium text-gold transition hover:bg-bordeaux-dark"
-                    >
-                      Ajouter au panier
-                    </button>
-                  </form>
+<AddToCartForm productId={product.id} compact />
                 </div>
               </div>
             ))}
