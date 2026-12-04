@@ -35,6 +35,15 @@ export default async function AdminPage() {
           </p>
         </Link>
         <Link
+          href="/admin/formations"
+          className="rounded-xl border border-bordeaux/15 bg-beige p-6 transition hover:border-gold hover:shadow"
+        >
+          <h2 className="text-lg font-semibold text-bordeaux">Formations</h2>
+          <p className="mt-1 text-sm text-foreground/60">
+            Ateliers — création, modification, inscrits
+          </p>
+        </Link>
+        <Link
           href="/admin/commandes"
           className="rounded-xl border border-bordeaux/15 bg-beige p-6 transition hover:border-gold hover:shadow"
         >

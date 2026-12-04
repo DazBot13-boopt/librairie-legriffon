@@ -209,3 +209,108 @@ export async function updateOrderStatusAction(formData: FormData) {
   revalidatePath("/admin/commandes");
   revalidatePath(`/admin/commandes/${orderId}`);
 }
+
+function parseTrainingForm(formData: FormData) {
+  const title = String(formData.get("title") ?? "").trim();
+  const description = String(formData.get("description") ?? "").trim();
+  const theme = String(formData.get("theme") ?? "");
+  const mode = String(formData.get("mode") ?? "");
+  const priceCfa = Math.round(Number(formData.get("priceCfa")));
+  const durationMin = Math.round(Number(formData.get("durationMin")));
+  const capacity = Math.round(Number(formData.get("capacity")));
+  // Le navigateur envoie du datetime-local sans fuseau : on l'interprète
+  // en heure de Cotonou (UTC+1, pas d'heure d'été au Bénin).
+  const startAtRaw = String(formData.get("startAt") ?? "");
+  const location = String(formData.get("location") ?? "").trim() || null;
+  const remoteLink = String(formData.get("remoteLink") ?? "").trim() || null;
+  const isActive = formData.get("isActive") === "on";
+
+  const themes = ["KABBALE", "ANGEOLOGIE", "ASTROLOGIE", "NUMEROLOGIE", "GNOSE", "PHILOSOPHIE", "ALCHIMIE"];
+  if (!title || !description) throw new Error("Titre et description sont obligatoires.");
+  if (!themes.includes(theme)) throw new Error("Thématique invalide.");
+  if (!["PRESENTIEL", "DISTANCE", "HYBRIDE"].includes(mode)) throw new Error("Mode invalide.");
+  if (!Number.isFinite(priceCfa) || priceCfa < 0) throw new Error("Prix invalide.");
+  if (!Number.isFinite(durationMin) || durationMin < 15) throw new Error("Durée invalide (min 15 min).");
+  if (!Number.isFinite(capacity) || capacity < 1) throw new Error("Capacité invalide.");
+  const startAt = new Date(`${startAtRaw}:00+01:00`);
+  if (!startAtRaw || Number.isNaN(startAt.getTime())) throw new Error("Date invalide.");
+
+  return {
+    title, description, priceCfa, durationMin, capacity,
+    startAt, location, remoteLink, isActive,
+    theme: theme as "KABBALE" | "ANGEOLOGIE" | "ASTROLOGIE" | "NUMEROLOGIE" | "GNOSE" | "PHILOSOPHIE" | "ALCHIMIE",
+    mode: mode as "PRESENTIEL" | "DISTANCE" | "HYBRIDE",
+  } as const;
+}
+
+export async function createTrainingAction(
+  _prevState: AdminFormState,
+  formData: FormData,
+): Promise<AdminFormState> {
+  await requireAdmin();
+  try {
+    const fields = parseTrainingForm(formData);
+    const base = slugify(fields.title) || "formation";
+    let slug = base;
+    for (let i = 2; await prisma.training.findUnique({ where: { slug } }); i++) {
+      slug = `${base}-${i}`;
+    }
+
+    await prisma.training.create({
+      data: { ...fields, slug, seatsRemaining: fields.capacity },
+    });
+  } catch (error) {
+    return { message: error instanceof Error ? error.message : "Erreur inattendue." };
+  }
+
+  revalidatePath("/", "layout");
+  redirect("/admin/formations");
+}
+
+export async function updateTrainingAction(
+  trainingId: string,
+  _prevState: AdminFormState,
+  formData: FormData,
+): Promise<AdminFormState> {
+  await requireAdmin();
+  try {
+    const fields = parseTrainingForm(formData);
+    const existing = await prisma.training.findUnique({ where: { id: trainingId } });
+    if (!existing) throw new Error("Formation introuvable.");
+
+    // Si la capacité change, les places restantes suivent le même écart
+    // (sans jamais passer sous zéro ni dépasser la nouvelle capacité).
+    const delta = fields.capacity - existing.capacity;
+    const seatsRemaining = Math.max(
+      0,
+      Math.min(fields.capacity, existing.seatsRemaining + delta),
+    );
+
+    await prisma.training.update({
+      where: { id: trainingId },
+      data: { ...fields, seatsRemaining },
+    });
+  } catch (error) {
+    return { message: error instanceof Error ? error.message : "Erreur inattendue." };
+  }
+
+  revalidatePath("/", "layout");
+  redirect("/admin/formations");
+}
+
+export async function toggleTrainingActiveAction(formData: FormData) {
+  await requireAdmin();
+  const trainingId = String(formData.get("trainingId") ?? "");
+  if (!trainingId) return;
+
+  const training = await prisma.training.findUnique({ where: { id: trainingId } });
+  if (!training) return;
+
+  await prisma.training.update({
+    where: { id: trainingId },
+    data: { isActive: !training.isActive },
+  });
+
+  revalidatePath("/", "layout");
+  revalidatePath("/admin/formations");
+}
