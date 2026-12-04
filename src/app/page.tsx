@@ -156,7 +156,7 @@ export default async function Home() {
       <section className="mx-auto max-w-5xl px-4 py-16">
         <div className="flex flex-col items-center gap-8 sm:flex-row sm:gap-12">
           <video
-            src="/griffon-livres.mp4"
+            src="/griffon-cieux.mp4"
             poster="/griffon-livres-poster.jpg"
             autoPlay
             muted
@@ -164,7 +164,7 @@ export default async function Home() {
             playsInline
             preload="metadata"
             aria-hidden
-            className="w-56 shrink-0 rounded-xl border border-gold/40 object-cover shadow-2xl sm:w-64"
+            className="aspect-video w-full max-w-sm shrink-0 rounded-xl border border-gold/40 object-cover shadow-2xl sm:w-96"
           />
           <div className="text-center sm:text-left">
             <p className="text-sm font-medium uppercase tracking-[0.25em] text-gold">
