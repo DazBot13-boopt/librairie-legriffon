@@ -194,3 +194,18 @@ export async function deleteCategoryAction(formData: FormData) {
   revalidatePath("/", "layout");
   revalidatePath("/admin/categories");
 }
+
+export async function updateOrderStatusAction(formData: FormData) {
+  await requireAdmin();
+  const orderId = String(formData.get("orderId") ?? "");
+  const status = String(formData.get("status") ?? "");
+  if (!orderId || !["PENDING", "PAID", "FAILED", "CANCELLED"].includes(status)) return;
+
+  await prisma.order.update({
+    where: { id: orderId },
+    data: { status: status as "PENDING" | "PAID" | "FAILED" | "CANCELLED" },
+  });
+
+  revalidatePath("/admin/commandes");
+  revalidatePath(`/admin/commandes/${orderId}`);
+}

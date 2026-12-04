@@ -18,7 +18,10 @@ export default async function AdminProductsPage(props: PageProps<"/admin/produit
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <Link href="/admin" className="text-sm text-bordeaux underline hover:text-gold">
+        ← Administration
+      </Link>
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold text-bordeaux">Produits</h1>
           <p className="text-sm text-foreground/60">{products.length} affichés</p>

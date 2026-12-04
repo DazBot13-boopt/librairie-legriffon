@@ -34,12 +34,15 @@ export default async function AdminPage() {
             {categoryCount} catégories — organisation des rayons
           </p>
         </Link>
-        <div className="rounded-xl border border-bordeaux/15 bg-beige p-6 opacity-70">
+        <Link
+          href="/admin/commandes"
+          className="rounded-xl border border-bordeaux/15 bg-beige p-6 transition hover:border-gold hover:shadow"
+        >
           <h2 className="text-lg font-semibold text-bordeaux">Commandes</h2>
           <p className="mt-1 text-sm text-foreground/60">
-            {orderCount} commandes — écran à construire
+            {orderCount} commandes — suivi et changement de statut
           </p>
-        </div>
+        </Link>
       </div>
     </div>
   );

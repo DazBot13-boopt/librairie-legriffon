@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -24,7 +25,10 @@ export default async function EditProductPage({
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
-      <h1 className="text-2xl font-semibold text-bordeaux">Modifier : {product.name}</h1>
+      <Link href="/admin/produits" className="text-sm text-bordeaux underline hover:text-gold">
+        ← Produits
+      </Link>
+      <h1 className="mt-2 text-2xl font-semibold text-bordeaux">Modifier : {product.name}</h1>
       {product.image && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
