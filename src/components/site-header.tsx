@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth";
 import { logoutAction } from "@/app/(auth)/actions";
-import { getCartItemCount } from "@/lib/cart";
 import { NavPillars } from "@/components/nav-pillars";
 
 const PILIERS = [
@@ -9,30 +8,21 @@ const PILIERS = [
   { href: "/dietetique", label: "Diététique" },
   { href: "/fournitures", label: "Fournitures" },
   { href: "/formation", label: "Formation" },
-  { href: "/box", label: "Box" },
 ];
 
 export async function SiteHeader() {
-  const [user, cartCount] = await Promise.all([
-    getCurrentUser(),
-    getCartItemCount(),
-  ]);
-
-  const cartLabel = `Panier${cartCount > 0 ? ` (${cartCount})` : ""}`;
+  const user = await getCurrentUser();
 
   return (
     <header className="bg-bordeaux text-beige">
       <div className="mx-auto max-w-5xl px-4 pt-3">
         {/* Ligne principale : logo + compte/panier, identique mobile et bureau */}
         <div className="flex items-center justify-between gap-3">
-          <Link href="/" className="text-lg font-semibold tracking-wide text-gold sm:text-xl">
+          <Link href="/" className="whitespace-nowrap text-lg font-semibold tracking-wide text-gold sm:text-xl">
             Le Griffon
           </Link>
 
           <div className="flex items-center gap-3 text-xs sm:gap-4 sm:text-sm">
-            <Link href="/panier" className="hover:text-gold">
-              {cartLabel}
-            </Link>
             {user ? (
               <>
                 <Link href="/compte" className="hover:text-gold">
@@ -51,9 +41,6 @@ export async function SiteHeader() {
               </>
             ) : (
               <>
-                <Link href="/connexion" className="hover:text-gold">
-                  Connexion
-                </Link>
                 <Link
                   href="/inscription"
                   className="rounded border border-gold bg-bordeaux-dark px-2 py-1 font-medium text-gold hover:bg-gold hover:text-bordeaux-dark sm:px-3 sm:py-1.5"
@@ -67,7 +54,7 @@ export async function SiteHeader() {
 
         {/* Rubriques : toujours visibles. Sur mobile, bandeau compact à
             défilement horizontal ; sur bureau, ligne classique. */}
-        <div className="-mx-4 overflow-x-auto px-4 pb-3 pt-2 md:mx-0 md:px-0">
+        <div className="-mx-4 overflow-x-auto px-4 pb-4 pt-3 md:mx-0 md:px-0">
           <NavPillars items={PILIERS} />
         </div>
       </div>
