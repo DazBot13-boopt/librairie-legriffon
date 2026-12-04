@@ -67,10 +67,10 @@ export function AddToCartForm({
           compact ? "px-3 py-1.5 text-xs" : "px-5 py-2 text-sm"
         } ${
           added
-            ? "scale-105 border-gold bg-gold text-bordeaux-dark shadow-md"
+            ? "scale-105 border-gold bg-bordeaux text-gold shadow-md"
             : pending
-              ? "cursor-wait border-gold/50 bg-bordeaux/70 text-gold/70"
-              : "border-gold bg-bordeaux text-gold hover:bg-bordeaux-dark active:scale-95"
+              ? "cursor-wait border-gold/50 bg-gold/60 text-bordeaux-dark/60"
+              : "border-gold bg-gold font-semibold text-bordeaux-dark shadow-sm hover:bg-gold/85 hover:shadow active:scale-95"
         }`}
       >
         {added ? "✓ Ajouté !" : pending ? "Ajout…" : "Ajouter au panier"}
