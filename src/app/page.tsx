@@ -152,6 +152,45 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* ── Le messager ──────────────────────────────────────── */}
+      <section className="mx-auto max-w-5xl px-4 py-16">
+        <div className="flex flex-col items-center gap-8 sm:flex-row sm:gap-12">
+          <video
+            src="/griffon-livres.mp4"
+            poster="/griffon-livres-poster.jpg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-hidden
+            className="w-56 shrink-0 rounded-xl border border-gold/40 object-cover shadow-2xl sm:w-64"
+          />
+          <div className="text-center sm:text-left">
+            <p className="text-sm font-medium uppercase tracking-[0.25em] text-gold">
+              Le messager du savoir
+            </p>
+            <h2 className="mt-3 text-2xl font-semibold text-bordeaux sm:text-3xl">
+              Des cieux jusqu&apos;à vos mains
+            </h2>
+            <p className="mt-4 text-foreground/70">
+              Le griffon, gardien mythique des trésors et des savoirs
+              anciens, traverse les cieux pour rapporter les ouvrages les
+              plus rares. C&apos;est lui qui a choisi chaque livre, chaque
+              objet, chaque enseignement que vous trouverez ici — déposés
+              avec soin au seuil de notre librairie de Cotonou, pour celles
+              et ceux qui cherchent.
+            </p>
+            <Link
+              href="/librairie"
+              className="mt-6 inline-block rounded-lg border border-gold bg-gold px-5 py-2.5 font-semibold text-bordeaux-dark transition hover:bg-gold/85"
+            >
+              Découvrir ses trouvailles
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* ── Piliers ──────────────────────────────────────────── */}
       <section className="mx-auto max-w-5xl px-4 py-16">
         <h2 className="text-center text-2xl font-semibold text-bordeaux sm:text-3xl">
