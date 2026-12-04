@@ -98,12 +98,26 @@ model Product {
 
   cartItems  CartItem[]
   orderItems OrderItem[]
+  image      ProductImage?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@index([categoryId])
   @@map("products")
+}
+
+// Image du produit stockée en base (table séparée pour ne pas alourdir les
+// requêtes catalogue : les octets ne sont chargés que par la route
+// /images/produit/[id], jamais dans les listes). Compressée en WebP à
+// l'upload côté admin.
+model ProductImage {
+  productId String  @id
+  data      Bytes
+  mime      String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@map("product_images")
 }
 
 // --- Panier ------------------------------------------------------------

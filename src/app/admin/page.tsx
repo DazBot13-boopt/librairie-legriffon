@@ -1,21 +1,46 @@
+import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
 
 export default async function AdminPage() {
   const user = await requireAdmin();
+  const [productCount, categoryCount, orderCount] = await Promise.all([
+    prisma.product.count(),
+    prisma.category.count(),
+    prisma.order.count(),
+  ]);
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-16">
-      <h1 className="text-3xl font-semibold text-bordeaux">
-        Espace administrateur
-      </h1>
-      <p className="mt-4 text-foreground/80">Connecté en tant que {user.email}.</p>
-      <p className="mt-8 rounded border border-gold/50 bg-beige p-4 text-sm text-foreground/70">
-        La double authentification (MFA) est obligatoire pour les comptes
-        administrateur (cahier des charges, section 7.4) ; les colonnes
-        nécessaires existent déjà sur le modèle <code>User</code>, mais le
-        flux d&apos;activation reste à construire avec les premiers écrans
-        d&apos;administration.
-      </p>
+    <div className="mx-auto max-w-3xl px-4 py-12">
+      <h1 className="text-3xl font-semibold text-bordeaux">Administration</h1>
+      <p className="mt-2 text-sm text-foreground/60">Connecté : {user.email}</p>
+
+      <div className="mt-8 grid gap-4 sm:grid-cols-2">
+        <Link
+          href="/admin/produits"
+          className="rounded-xl border border-bordeaux/15 bg-beige p-6 transition hover:border-gold hover:shadow"
+        >
+          <h2 className="text-lg font-semibold text-bordeaux">Produits</h2>
+          <p className="mt-1 text-sm text-foreground/60">
+            {productCount} produits — ajouter, modifier, images, activation
+          </p>
+        </Link>
+        <Link
+          href="/admin/categories"
+          className="rounded-xl border border-bordeaux/15 bg-beige p-6 transition hover:border-gold hover:shadow"
+        >
+          <h2 className="text-lg font-semibold text-bordeaux">Catégories</h2>
+          <p className="mt-1 text-sm text-foreground/60">
+            {categoryCount} catégories — organisation des rayons
+          </p>
+        </Link>
+        <div className="rounded-xl border border-bordeaux/15 bg-beige p-6 opacity-70">
+          <h2 className="text-lg font-semibold text-bordeaux">Commandes</h2>
+          <p className="mt-1 text-sm text-foreground/60">
+            {orderCount} commandes — écran à construire
+          </p>
+        </div>
+      </div>
     </div>
   );
 }

@@ -98,7 +98,7 @@ export default async function Home() {
   const [featuredProducts, trainings, boxPlans] = await Promise.all([
     prisma.product.findMany({
       where: { isActive: true, stock: { gt: 0 } },
-      include: { category: true },
+      include: { category: true, image: { select: { productId: true } } },
       orderBy: { createdAt: "desc" },
       take: 6,
     }),
@@ -206,6 +206,17 @@ export default async function Home() {
                 key={product.id}
                 className="flex flex-col rounded-xl border border-bordeaux/10 bg-white p-5 transition hover:shadow-md"
               >
+                {product.image && (
+                  <Link href={`/produit/${product.slug}`} className="-mx-5 -mt-5 mb-3 block overflow-hidden rounded-t-xl">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={`/images/produit/${product.id}`}
+                      alt={product.name}
+                      className="aspect-[4/3] w-full object-cover"
+                      loading="lazy"
+                    />
+                  </Link>
+                )}
                 <Link href={`/produit/${product.slug}`} className="flex-1">
                   <span className="text-xs font-medium uppercase tracking-wide text-gold">
                     {product.category.name}

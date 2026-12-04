@@ -82,7 +82,7 @@ export async function getProductsForSection(
       ...(Object.keys(priceCfa).length > 0 ? { priceCfa } : {}),
       ...(filters.inStockOnly ? { stock: { gt: 0 } } : {}),
     },
-    include: { category: true },
+    include: { category: true, image: { select: { productId: true } } },
     orderBy,
   });
 }
@@ -90,6 +90,6 @@ export async function getProductsForSection(
 export async function getProductBySlug(slug: string) {
   return prisma.product.findUnique({
     where: { slug },
-    include: { category: true },
+    include: { category: true, image: { select: { productId: true } } },
   });
 }

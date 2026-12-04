@@ -3,11 +3,24 @@ import { formatCfa } from "@/lib/format";
 import { AddToCartForm } from "@/components/catalog/add-to-cart-form";
 import type { Product } from "@/generated/prisma/client";
 
-export function ProductCard({ product }: { product: Product }) {
+type ProductWithImage = Product & { image?: { productId: string } | null };
+
+export function ProductCard({ product }: { product: ProductWithImage }) {
   const outOfStock = product.stock <= 0;
 
   return (
     <div className="flex flex-col rounded-lg border border-bordeaux/20 bg-beige p-4">
+      {product.image && (
+        <Link href={`/produit/${product.slug}`} className="-mx-4 -mt-4 mb-3 block overflow-hidden rounded-t-lg">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`/images/produit/${product.id}`}
+            alt={product.name}
+            className="aspect-[4/3] w-full object-cover"
+            loading="lazy"
+          />
+        </Link>
+      )}
       <Link href={`/produit/${product.slug}`} className="flex-1">
         <h3 className="font-semibold text-bordeaux">{product.name}</h3>
         {product.author && (
