@@ -31,7 +31,7 @@ export function HeroVideo() {
       playsInline
       preload="auto"
       aria-hidden
-      className="griffon-logo-intro mx-auto aspect-video w-full max-w-md sm:max-w-lg"
+      className="griffon-logo-intro mx-auto aspect-video w-full max-w-2xl rounded-xl border border-gold/40 object-cover shadow-2xl"
     />
   );
 }

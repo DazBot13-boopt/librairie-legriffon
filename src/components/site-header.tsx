@@ -3,6 +3,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { logoutAction } from "@/app/(auth)/actions";
 import { getCartItemCount } from "@/lib/cart";
 import { NavPillars } from "@/components/nav-pillars";
+import { MobileNav } from "@/components/mobile-nav";
 
 const PILIERS = [
   { href: "/librairie", label: "Librairie" },
@@ -18,18 +19,37 @@ export async function SiteHeader() {
     getCartItemCount(),
   ]);
 
+  const cartLabel = `Panier${cartCount > 0 ? ` (${cartCount})` : ""}`;
+  const accountLinks = user
+    ? [
+        { href: "/compte", label: "Mon compte" },
+        ...(user.role === "ADMIN"
+          ? [{ href: "/admin", label: "Administration" }]
+          : []),
+      ]
+    : [
+        { href: "/connexion", label: "Connexion" },
+        { href: "/inscription", label: "Créer un compte" },
+      ];
+
+  const mobileItems = [
+    ...PILIERS,
+    { href: "/panier", label: cartLabel },
+    ...accountLinks,
+  ];
+
   return (
-    <header className="bg-bordeaux text-beige">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-4 py-4">
+    <header className="relative bg-bordeaux text-beige">
+      <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4">
         <Link href="/" className="text-xl font-semibold tracking-wide text-gold">
           Le Griffon
         </Link>
 
-        <NavPillars items={PILIERS} />
-
-        <div className="flex items-center gap-4 text-sm">
+        {/* Navigation bureau */}
+        <div className="hidden items-center gap-4 text-sm md:flex">
+          <NavPillars items={PILIERS} />
           <Link href="/panier" className="hover:text-gold">
-            Panier{cartCount > 0 && ` (${cartCount})`}
+            {cartLabel}
           </Link>
           {user ? (
             <>
@@ -61,6 +81,12 @@ export async function SiteHeader() {
             </>
           )}
         </div>
+
+        {/* Navigation mobile (menu hamburger) */}
+        <MobileNav
+          items={mobileItems}
+          logoutAction={user ? logoutAction : undefined}
+        />
       </div>
     </header>
   );
