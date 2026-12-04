@@ -154,6 +154,106 @@ const LIBRAIRIE: CategorySeed[] = [
     ],
   },
   {
+    slug: "philosophie-esoterique",
+    name: "Philosophie ésotérique",
+    order: 7,
+    products: [
+      {
+        slug: "grands-courants-esoteriques",
+        name: "Les grands courants ésotériques",
+        description:
+          "Panorama des courants de la pensée ésotérique occidentale.",
+        priceCfa: 7500,
+        stock: 10,
+        author: "F. Houinsou",
+      },
+      {
+        slug: "hermetisme-textes-et-tradition",
+        name: "L'hermétisme, textes et tradition",
+        description:
+          "Le Corpus Hermeticum et son influence sur la pensée occidentale.",
+        priceCfa: 8000,
+        stock: 8,
+        author: "F. Houinsou",
+      },
+    ],
+  },
+  {
+    slug: "rites-prieres-invocations",
+    name: "Rites, prières & invocations",
+    order: 8,
+    products: [
+      {
+        slug: "livre-des-prieres-de-protection",
+        name: "Le livre des prières de protection",
+        description:
+          "Recueil de prières et invocations pour la protection quotidienne.",
+        priceCfa: 5500,
+        stock: 15,
+        author: "A. Dossou",
+      },
+      {
+        slug: "rites-traditionnels-et-pratiques",
+        name: "Rites traditionnels et pratiques",
+        description:
+          "Présentation des grands rites et de leur déroulement.",
+        priceCfa: 6800,
+        stock: 9,
+        author: "A. Dossou",
+      },
+    ],
+  },
+  {
+    slug: "evangile",
+    name: "Évangile",
+    order: 9,
+    products: [
+      {
+        slug: "evangile-et-tradition-esoterique",
+        name: "L'Évangile et la tradition ésotérique",
+        description:
+          "Lecture ésotérique des textes évangéliques.",
+        priceCfa: 6000,
+        stock: 12,
+        author: "N. Agbessi",
+      },
+      {
+        slug: "paroles-du-christ-commentees",
+        name: "Les paroles du Christ commentées",
+        description:
+          "Commentaires spirituels des paroles du Christ.",
+        priceCfa: 5200,
+        stock: 11,
+        author: "N. Agbessi",
+      },
+    ],
+  },
+  {
+    slug: "developpement-personnel",
+    name: "Développement personnel",
+    order: 10,
+    products: [
+      {
+        slug: "discipline-interieure-et-reussite",
+        name: "Discipline intérieure et réussite",
+        description:
+          "Méthode de travail sur soi pour atteindre ses objectifs.",
+        priceCfa: 4500,
+        stock: 16,
+        author: "N. Agbessi",
+      },
+      {
+        slug: "confiance-en-soi-au-quotidien",
+        name: "La confiance en soi au quotidien",
+        description:
+          "Exercices pratiques pour développer sa confiance en soi.",
+        priceCfa: 4200,
+        stock: 14,
+        author: "N. Agbessi",
+      },
+    ],
+  },
+  {
     slug: "rituels-magie",
     name: "Rituels & Magie",
     order: 6,
@@ -272,23 +372,70 @@ const DIETETIQUE: CategorySeed[] = [
     ],
   },
   {
-    slug: "encens",
-    name: "Encens",
+    slug: "savons",
+    name: "Savons",
     order: 5,
     products: [
       {
-        slug: "encens-sauge-blanche",
-        name: "Encens sauge blanche",
-        description: "Bâtonnets d'encens pour purification de l'espace.",
-        priceCfa: 1800,
-        stock: 40,
+        slug: "savon-de-purification",
+        name: "Savon de purification",
+        description:
+          "Savon traditionnel de purification corporelle et spirituelle.",
+        priceCfa: 2500,
+        stock: 22,
       },
       {
-        slug: "encens-oliban-en-grains",
-        name: "Encens oliban en grains (100g)",
+        slug: "savon-de-chance",
+        name: "Savon de chance",
         description:
-          "Résine d'oliban pure pour fumigations rituelles.",
-        priceCfa: 2500,
+          "Savon rituel préparé pour attirer la chance et les bonnes opportunités.",
+        priceCfa: 2800,
+        stock: 18,
+      },
+    ],
+  },
+  {
+    slug: "bains-rituels",
+    name: "Bains rituels",
+    order: 6,
+    products: [
+      {
+        slug: "bain-de-desenvoutement",
+        name: "Bain de désenvoûtement (sachet)",
+        description:
+          "Préparation de plantes pour bain rituel de désenvoûtement.",
+        priceCfa: 3500,
+        stock: 15,
+      },
+      {
+        slug: "bain-de-prosperite",
+        name: "Bain de prospérité (sachet)",
+        description:
+          "Mélange rituel pour bain de prospérité et d'abondance.",
+        priceCfa: 3500,
+        stock: 15,
+      },
+    ],
+  },
+  {
+    slug: "sels",
+    name: "Sels",
+    order: 7,
+    products: [
+      {
+        slug: "sel-de-protection-250g",
+        name: "Sel de protection (250g)",
+        description:
+          "Sel rituel de protection pour la maison et le corps.",
+        priceCfa: 1500,
+        stock: 30,
+      },
+      {
+        slug: "sel-de-purification-250g",
+        name: "Sel de purification (250g)",
+        description:
+          "Sel de purification pour bains et nettoyage des lieux.",
+        priceCfa: 1500,
         stock: 30,
       },
     ],
@@ -319,6 +466,70 @@ const DIETETIQUE: CategorySeed[] = [
 ];
 
 const FOURNITURES: CategorySeed[] = [
+  {
+    slug: "bougies",
+    name: "Bougies",
+    order: 1,
+    products: [
+      {
+        slug: "bougie-rituelle-doree",
+        name: "Bougie rituelle dorée",
+        description: "Bougie de cire naturelle pour rituels de prospérité.",
+        priceCfa: 2500,
+        stock: 30,
+      },
+      {
+        slug: "bougie-rituelle-violette",
+        name: "Bougie rituelle violette",
+        description: "Bougie de cire naturelle pour rituels spirituels.",
+        priceCfa: 2500,
+        stock: 30,
+      },
+    ],
+  },
+  {
+    slug: "encens",
+    name: "Encens",
+    order: 5,
+    products: [
+      {
+        slug: "encens-sauge-blanche",
+        name: "Encens sauge blanche",
+        description: "Bâtonnets d'encens pour purification de l'espace.",
+        priceCfa: 1800,
+        stock: 40,
+      },
+      {
+        slug: "encens-oliban-en-grains",
+        name: "Encens oliban en grains (100g)",
+        description:
+          "Résine d'oliban pure pour fumigations rituelles.",
+        priceCfa: 2500,
+        stock: 30,
+      },
+    ],
+  },
+  {
+    slug: "pierres-cristaux",
+    name: "Pierres & objets rituels",
+    order: 3,
+    products: [
+      {
+        slug: "amethyste-brute",
+        name: "Améthyste brute",
+        description: "Pierre brute d'améthyste, pièce unique.",
+        priceCfa: 4000,
+        stock: 18,
+      },
+      {
+        slug: "quartz-rose-poli",
+        name: "Quartz rose poli",
+        description: "Galet de quartz rose poli, format de poche.",
+        priceCfa: 3000,
+        stock: 25,
+      },
+    ],
+  },
   {
     slug: "cahiers-rituels",
     name: "Cahiers rituels",
@@ -610,6 +821,55 @@ const TRAININGS: TrainingSeed[] = [
     capacity: 12,
     location: LIBRAIRIE_ADDRESS,
     remoteLink: "https://meet.example.com/griffon-num-31",
+  },
+  {
+    slug: "philosophie-esoterique-courants",
+    title: "Philosophie ésotérique — grands courants",
+    description: "Panorama des courants ésotériques occidentaux du XIXe siècle à nos jours.",
+    theme: "PHILOSOPHIE",
+    mode: "PRESENTIEL",
+    priceCfa: 10000,
+    startAt: daysFromNow(7, 18),
+    durationMin: 120,
+    capacity: 18,
+    location: LIBRAIRIE_ADDRESS,
+  },
+  {
+    slug: "philosophie-esoterique-hermetisme",
+    title: "Philosophie ésotérique — l'hermétisme",
+    description: "Le Corpus Hermeticum et son influence sur la pensée occidentale.",
+    theme: "PHILOSOPHIE",
+    mode: "DISTANCE",
+    priceCfa: 11000,
+    startAt: daysFromNow(21, 19),
+    durationMin: 120,
+    capacity: 25,
+    remoteLink: "https://meet.example.com/griffon-philo-21",
+  },
+  {
+    slug: "alchimie-symbolisme",
+    title: "Alchimie — initiation au symbolisme",
+    description: "Lecture des principaux symboles alchimiques et de leur signification.",
+    theme: "ALCHIMIE",
+    mode: "PRESENTIEL",
+    priceCfa: 16000,
+    startAt: daysFromNow(17, 17),
+    durationMin: 150,
+    capacity: 10,
+    location: LIBRAIRIE_ADDRESS,
+  },
+  {
+    slug: "alchimie-pratiques-spagyriques",
+    title: "Alchimie — pratiques spagyriques",
+    description: "Introduction aux préparations spagyriques à base de plantes.",
+    theme: "ALCHIMIE",
+    mode: "HYBRIDE",
+    priceCfa: 20000,
+    startAt: daysFromNow(38, 17),
+    durationMin: 180,
+    capacity: 8,
+    location: LIBRAIRIE_ADDRESS,
+    remoteLink: "https://meet.example.com/griffon-alchimie-38",
   },
 ];
 

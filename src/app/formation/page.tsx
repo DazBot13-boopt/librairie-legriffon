@@ -35,7 +35,7 @@ export default async function FormationPage(props: PageProps<"/formation">) {
     <div className="mx-auto max-w-5xl px-4 py-12">
       <h1 className="text-3xl font-semibold text-bordeaux">Formation spirituelle</h1>
       <p className="mt-2 text-foreground/70">
-        Kabbale pratique, angéologie, astrologie, numérologie — ateliers en
+        Kabbale pratique, angéologie, astrologie, numérologie, philosophie ésotérique, alchimie — ateliers en
         présentiel avec participation à distance possible.
       </p>
 

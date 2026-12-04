@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth";
 import { logoutAction } from "@/app/(auth)/actions";
 import { getCartItemCount } from "@/lib/cart";
+import { NavPillars } from "@/components/nav-pillars";
 
 const PILIERS = [
   { href: "/librairie", label: "Librairie" },
@@ -24,17 +25,7 @@ export async function SiteHeader() {
           Le Griffon
         </Link>
 
-        <nav className="flex flex-wrap items-center gap-4 text-sm">
-          {PILIERS.map((pilier) => (
-            <Link
-              key={pilier.href}
-              href={pilier.href}
-              className="hover:text-gold"
-            >
-              {pilier.label}
-            </Link>
-          ))}
-        </nav>
+        <NavPillars items={PILIERS} />
 
         <div className="flex items-center gap-4 text-sm">
           <Link href="/panier" className="hover:text-gold">
