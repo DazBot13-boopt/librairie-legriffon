@@ -23,6 +23,14 @@ const nextConfig: NextConfig = {
   // which adds real complexity for little benefit before the app has any
   // content worth statically caching. Revisit once the catalog (Phase 2)
   // needs ISR.
+  experimental: {
+    serverActions: {
+      // Photos envoyées depuis un téléphone en un seul formulaire produit :
+      // la compression côté navigateur réduit déjà beaucoup la taille, mais
+      // on garde de la marge au cas où (défaut Next : 1 Mo, trop juste).
+      bodySizeLimit: "10mb",
+    },
+  },
   turbopack: {
     rules: {
       "*.css": {

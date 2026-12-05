@@ -29,19 +29,12 @@ export default async function EditProductPage({
         ← Produits
       </Link>
       <h1 className="mt-2 text-2xl font-semibold text-bordeaux">Modifier : {product.name}</h1>
-      {product.image && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={`/images/produit/${product.id}`}
-          alt=""
-          className="mt-4 h-32 w-32 rounded-lg border border-bordeaux/20 object-cover"
-        />
-      )}
       <ProductForm
         action={boundAction}
         categories={categories}
         submitLabel="Enregistrer les modifications"
         initial={{
+          id: product.id,
           name: product.name,
           description: product.description,
           priceCfa: product.priceCfa,
