@@ -87,7 +87,7 @@ export default async function FormationPage(props: PageProps<"/formation">) {
                 <span className="font-medium">{formatCfa(training.priceCfa)}</span>
                 <span className="text-foreground/60">
                   {training.seatsRemaining > 0
-                    ? `${training.seatsRemaining} place${training.seatsRemaining > 1 ? "s" : ""} restante${training.seatsRemaining > 1 ? "s" : ""}`
+                    ? "Inscriptions ouvertes"
                     : "Complet"}
                 </span>
               </div>

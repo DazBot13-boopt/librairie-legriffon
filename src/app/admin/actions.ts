@@ -314,3 +314,45 @@ export async function toggleTrainingActiveAction(formData: FormData) {
   revalidatePath("/", "layout");
   revalidatePath("/admin/formations");
 }
+
+export async function activateSubscriptionAction(formData: FormData) {
+  await requireAdmin();
+  const subscriptionId = String(formData.get("subscriptionId") ?? "");
+  if (!subscriptionId) return;
+
+  const subscription = await prisma.subscription.findUnique({
+    where: { id: subscriptionId },
+    include: { boxPlan: true },
+  });
+  if (!subscription) return;
+
+  const now = new Date();
+  const end = new Date(now);
+  end.setMonth(end.getMonth() + subscription.boxPlan.billingPeriodMonths);
+
+  await prisma.subscription.update({
+    where: { id: subscriptionId },
+    data: {
+      status: "ACTIVE",
+      currentPeriodStart: now,
+      currentPeriodEnd: end,
+    },
+  });
+
+  revalidatePath("/admin/abonnements");
+  revalidatePath("/compte");
+}
+
+export async function cancelSubscriptionAdminAction(formData: FormData) {
+  await requireAdmin();
+  const subscriptionId = String(formData.get("subscriptionId") ?? "");
+  if (!subscriptionId) return;
+
+  await prisma.subscription.update({
+    where: { id: subscriptionId },
+    data: { status: "CANCELLED" },
+  });
+
+  revalidatePath("/admin/abonnements");
+  revalidatePath("/compte");
+}

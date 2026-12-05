@@ -4,10 +4,12 @@ import { prisma } from "@/lib/prisma";
 
 export default async function AdminPage() {
   const user = await requireAdmin();
-  const [productCount, categoryCount, orderCount] = await Promise.all([
+  const [productCount, categoryCount, orderCount, subscriptionCount, userCount] = await Promise.all([
     prisma.product.count(),
     prisma.category.count(),
     prisma.order.count(),
+    prisma.subscription.count(),
+    prisma.user.count(),
   ]);
 
   return (
@@ -50,6 +52,24 @@ export default async function AdminPage() {
           <h2 className="text-lg font-semibold text-bordeaux">Commandes</h2>
           <p className="mt-1 text-sm text-foreground/60">
             {orderCount} commandes — suivi et changement de statut
+          </p>
+        </Link>
+        <Link
+          href="/admin/abonnements"
+          className="rounded-xl border border-bordeaux/15 bg-beige p-6 transition hover:border-gold hover:shadow"
+        >
+          <h2 className="text-lg font-semibold text-bordeaux">Abonnements</h2>
+          <p className="mt-1 text-sm text-foreground/60">
+            {subscriptionCount} abonnements Box — activation et suivi
+          </p>
+        </Link>
+        <Link
+          href="/admin/utilisateurs"
+          className="rounded-xl border border-bordeaux/15 bg-beige p-6 transition hover:border-gold hover:shadow"
+        >
+          <h2 className="text-lg font-semibold text-bordeaux">Utilisateurs</h2>
+          <p className="mt-1 text-sm text-foreground/60">
+            {userCount} comptes — clients et administrateurs
           </p>
         </Link>
       </div>

@@ -69,7 +69,7 @@ export default async function TrainingPage(props: PageProps<"/formation/[slug]">
         <span className="text-sm text-foreground/60">
           {full
             ? "Complet"
-            : `${training.seatsRemaining} place${training.seatsRemaining > 1 ? "s" : ""} restante${training.seatsRemaining > 1 ? "s" : ""} sur ${training.capacity}`}
+            : "Inscriptions ouvertes"}
         </span>
       </div>
 
