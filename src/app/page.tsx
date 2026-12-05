@@ -59,24 +59,6 @@ const PILIERS = [
     ),
   },
   {
-    href: "/box",
-    label: "Box mensuelle",
-    description:
-      "Chaque mois : un livre, une pierre et une bougie thématique, choisis pour votre pratique.",
-    icon: (
-      <svg viewBox="0 0 48 48" fill="none" className="h-10 w-10" aria-hidden>
-        <path
-          d="M8 16h32v24H8zM8 16l4-8h24l4 8M24 16v24"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinejoin="round"
-        />
-        <path d="M18 8c-2 0-4 2-4 4s2 4 6 4h4c4 0 6-2 6-4s-2-4-4-4c-2 0-4 2-4 4s-2-4-4-4z"
-          stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-      </svg>
-    ),
-  },
-  {
     href: "/fournitures",
     label: "Fournitures rituelles",
     description:
