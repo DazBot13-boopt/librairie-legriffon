@@ -3,6 +3,7 @@ import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { formatCfa } from "@/lib/format";
+import { syncTransactionStatus } from "@/lib/payment-status";
 
 const STATUS_MESSAGE: Record<string, string> = {
   PENDING:
@@ -20,13 +21,21 @@ export default async function SubscriptionConfirmationPage(
   const user = await requireUser();
   const { id } = await props.params;
 
-  const subscription = await prisma.subscription.findUnique({
+  let subscription = await prisma.subscription.findUnique({
     where: { id },
     include: { boxPlan: true },
   });
 
   if (!subscription || subscription.userId !== user.id) {
     notFound();
+  }
+
+  if (subscription.status === "PENDING" && subscription.fedapayTransactionId) {
+    await syncTransactionStatus(subscription.fedapayTransactionId);
+    subscription = (await prisma.subscription.findUnique({
+      where: { id },
+      include: { boxPlan: true },
+    })) ?? subscription;
   }
 
   return (

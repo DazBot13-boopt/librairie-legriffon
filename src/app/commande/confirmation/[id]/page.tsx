@@ -4,6 +4,7 @@ import { requireUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { formatCfa } from "@/lib/format";
 import { isFedaPayConfigured } from "@/lib/fedapay";
+import { syncTransactionStatus } from "@/lib/payment-status";
 
 const STATUS_MESSAGE: Record<string, string> = {
   PENDING:
@@ -19,7 +20,7 @@ export default async function OrderConfirmationPage(
   const user = await requireUser();
   const { id } = await props.params;
 
-  const order = await prisma.order.findUnique({
+  let order = await prisma.order.findUnique({
     where: { id },
     include: { items: true, deliveryZone: true },
   });
@@ -28,6 +29,17 @@ export default async function OrderConfirmationPage(
   // existe si elle ne lui appartient pas (IDOR, cahier des charges 7.4).
   if (!order || order.userId !== user.id) {
     notFound();
+  }
+
+  // Vérification active du paiement au retour du client : indispensable
+  // tant que le webhook FedaPay n'est pas en place (compte non vérifié),
+  // filet de sécurité ensuite.
+  if (order.status === "PENDING" && order.fedapayTransactionId) {
+    await syncTransactionStatus(order.fedapayTransactionId);
+    order = (await prisma.order.findUnique({
+      where: { id },
+      include: { items: true, deliveryZone: true },
+    })) ?? order;
   }
 
   return (

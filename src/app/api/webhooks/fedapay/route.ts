@@ -1,85 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyFedapayWebhookSignature } from "@/lib/fedapay-webhook";
 import { retrieveTransaction, mapFedapayStatusToOrderStatus } from "@/lib/fedapay";
-import { activateSubscriptionPeriod } from "@/lib/subscription";
+import { findSubject, applyStatus } from "@/lib/payment-status";
 import { prisma } from "@/lib/prisma";
-
-type Subject =
-  | { type: "order"; id: string; status: string }
-  | { type: "training_registration"; id: string; status: string; trainingId: string }
-  | { type: "subscription"; id: string; status: string };
-
-async function findSubject(transactionId: string): Promise<Subject | null> {
-  const order = await prisma.order.findUnique({
-    where: { fedapayTransactionId: transactionId },
-    select: { id: true, status: true },
-  });
-  if (order) return { type: "order", id: order.id, status: order.status };
-
-  const registration = await prisma.trainingRegistration.findUnique({
-    where: { fedapayTransactionId: transactionId },
-    select: { id: true, status: true, trainingId: true },
-  });
-  if (registration) {
-    return {
-      type: "training_registration",
-      id: registration.id,
-      status: registration.status,
-      trainingId: registration.trainingId,
-    };
-  }
-
-  const subscription = await prisma.subscription.findUnique({
-    where: { fedapayTransactionId: transactionId },
-    select: { id: true, status: true },
-  });
-  if (subscription) return { type: "subscription", id: subscription.id, status: subscription.status };
-
-  return null;
-}
-
-async function applyStatus(subject: Subject, newStatus: "PAID" | "FAILED" | "PENDING") {
-  if (newStatus === "PENDING") return;
-
-  switch (subject.type) {
-    case "order": {
-      if (subject.status !== newStatus) {
-        await prisma.order.update({ where: { id: subject.id }, data: { status: newStatus } });
-      }
-      return;
-    }
-    case "training_registration": {
-      const mapped = newStatus === "PAID" ? "CONFIRMED" : "FAILED";
-      if (subject.status === mapped) return;
-
-      await prisma.$transaction(async (tx) => {
-        await tx.trainingRegistration.update({
-          where: { id: subject.id },
-          data: { status: mapped },
-        });
-        if (mapped === "FAILED") {
-          // Le paiement n'a pas abouti : la place réservée à l'inscription
-          // est relâchée (cahier des charges 7.4 — contrairement au stock
-          // produit, la capacité d'un atelier est trop sensible pour
-          // laisser une place bloquée par un paiement qui n'arrivera pas).
-          await tx.training.update({
-            where: { id: subject.trainingId },
-            data: { seatsRemaining: { increment: 1 } },
-          });
-        }
-      });
-      return;
-    }
-    case "subscription": {
-      if (newStatus === "PAID") {
-        await activateSubscriptionPeriod(subject.id);
-      } else if (subject.status !== "FAILED") {
-        await prisma.subscription.update({ where: { id: subject.id }, data: { status: "FAILED" } });
-      }
-      return;
-    }
-  }
-}
 
 // Server-to-server notification from FedaPay (cahier des charges 5, 7.5).
 // Never trust the webhook body for the payment status: the signature only

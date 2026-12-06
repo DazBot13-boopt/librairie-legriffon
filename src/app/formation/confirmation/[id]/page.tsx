@@ -3,6 +3,7 @@ import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { formatCfa } from "@/lib/format";
+import { syncTransactionStatus } from "@/lib/payment-status";
 
 const STATUS_MESSAGE: Record<string, string> = {
   PENDING:
@@ -30,7 +31,7 @@ export default async function TrainingConfirmationPage(
   const user = await requireUser();
   const { id } = await props.params;
 
-  const registration = await prisma.trainingRegistration.findUnique({
+  let registration = await prisma.trainingRegistration.findUnique({
     where: { id },
     include: { training: true },
   });
@@ -39,6 +40,14 @@ export default async function TrainingConfirmationPage(
   // elle n'appartient pas à l'utilisateur (IDOR, cahier des charges 7.4).
   if (!registration || registration.userId !== user.id) {
     notFound();
+  }
+
+  if (registration.status === "PENDING" && registration.fedapayTransactionId) {
+    await syncTransactionStatus(registration.fedapayTransactionId);
+    registration = (await prisma.trainingRegistration.findUnique({
+      where: { id },
+      include: { training: true },
+    })) ?? registration;
   }
 
   const { training } = registration;
