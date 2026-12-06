@@ -1,21 +1,25 @@
 import Link from "next/link";
 import { getCartItemCount } from "@/lib/cart";
-
-// Numéro WhatsApp de la boutique (format international sans "+").
-const WHATSAPP_NUMBER = process.env.WHATSAPP_NUMBER ?? "";
+import { prisma } from "@/lib/prisma";
 
 /**
  * Boutons flottants en bas à droite, visibles sur toutes les pages :
  * panier (avec compteur d'articles) puis WhatsApp au-dessus.
  */
 export async function FloatingButtons() {
-  const cartCount = await getCartItemCount();
+  // Le numéro vient des réglages admin (base de données) ; la variable
+  // d'environnement WHATSAPP_NUMBER sert encore de repli éventuel.
+  const [cartCount, whatsappSetting] = await Promise.all([
+    getCartItemCount(),
+    prisma.siteSetting.findUnique({ where: { key: "whatsapp_number" } }),
+  ]);
+  const whatsappNumber = whatsappSetting?.value || process.env.WHATSAPP_NUMBER || "";
 
   return (
     <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
-      {WHATSAPP_NUMBER && (
+      {whatsappNumber && (
         <a
-          href={`https://wa.me/${WHATSAPP_NUMBER}`}
+          href={`https://wa.me/${whatsappNumber}`}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Nous contacter sur WhatsApp"

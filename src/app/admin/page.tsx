@@ -64,6 +64,15 @@ export default async function AdminPage() {
           </p>
         </Link>
         <Link
+          href="/admin/reglages"
+          className="rounded-xl border border-bordeaux/15 bg-beige p-6 transition hover:border-gold hover:shadow"
+        >
+          <h2 className="text-lg font-semibold text-bordeaux">Réglages</h2>
+          <p className="mt-1 text-sm text-foreground/60">
+            Numéro WhatsApp du bouton flottant
+          </p>
+        </Link>
+        <Link
           href="/admin/utilisateurs"
           className="rounded-xl border border-bordeaux/15 bg-beige p-6 transition hover:border-gold hover:shadow"
         >

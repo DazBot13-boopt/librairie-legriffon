@@ -385,3 +385,13 @@ model Subscription {
 
   @@map("subscriptions")
 }
+
+// Réglages du site modifiables depuis l'admin (clé/valeur) — ex : numéro
+// WhatsApp du bouton flottant. Pas de valeurs par défaut seedées : l'admin
+// les renseigne, l'absence d'une clé désactive la fonctionnalité associée.
+model SiteSetting {
+  key   String @id
+  value String
+
+  @@map("site_settings")
+}

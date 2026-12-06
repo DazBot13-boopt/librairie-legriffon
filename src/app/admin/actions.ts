@@ -66,7 +66,7 @@ function parseProductForm(formData: FormData) {
   return { name, description, priceCfa, stock, categoryId, author, isActive };
 }
 
-export type AdminFormState = { message?: string } | undefined;
+export type AdminFormState = { message?: string; success?: boolean } | undefined;
 
 export async function createProductAction(
   _prevState: AdminFormState,
@@ -355,4 +355,33 @@ export async function cancelSubscriptionAdminAction(formData: FormData) {
 
   revalidatePath("/admin/abonnements");
   revalidatePath("/compte");
+}
+
+export async function saveSettingAction(
+  _prevState: AdminFormState,
+  formData: FormData,
+): Promise<AdminFormState> {
+  await requireAdmin();
+  const key = String(formData.get("key") ?? "");
+  const value = String(formData.get("value") ?? "").trim();
+  if (!/^[a-z_]+$/.test(key)) {
+    return { message: "Réglage invalide." };
+  }
+
+  // Le numéro WhatsApp ne garde que les chiffres (ex : +229 01 23 45 67 89
+  // devient 2290123456789) pour construire le lien wa.me.
+  const cleanValue = key === "whatsapp_number" ? value.replace(/[^0-9]/g, "") : value;
+
+  if (cleanValue) {
+    await prisma.siteSetting.upsert({
+      where: { key },
+      update: { value: cleanValue },
+      create: { key, value: cleanValue },
+    });
+  } else {
+    await prisma.siteSetting.deleteMany({ where: { key } });
+  }
+
+  revalidatePath("/", "layout");
+  return { message: "Réglage enregistré.", success: true };
 }
