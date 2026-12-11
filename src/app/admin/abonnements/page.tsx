@@ -5,6 +5,7 @@ import { formatCfa } from "@/lib/format";
 import {
   activateSubscriptionAction,
   cancelSubscriptionAdminAction,
+  updateBoxPlanAction,
 } from "@/app/admin/actions";
 
 const STATUS_STYLE: Record<string, string> = {
@@ -29,14 +30,17 @@ const dateFormatter = new Intl.DateTimeFormat("fr-FR", {
 export default async function AdminSubscriptionsPage() {
   await requireAdmin();
 
-  const subscriptions = await prisma.subscription.findMany({
-    include: {
-      user: { select: { email: true, name: true } },
-      boxPlan: { select: { name: true, priceCfa: true } },
-    },
-    orderBy: { id: "desc" },
-    take: 100,
-  });
+  const [subscriptions, boxPlans] = await Promise.all([
+    prisma.subscription.findMany({
+      include: {
+        user: { select: { email: true, name: true } },
+        boxPlan: { select: { name: true, priceCfa: true } },
+      },
+      orderBy: { id: "desc" },
+      take: 100,
+    }),
+    prisma.boxPlan.findMany({ orderBy: { order: "asc" } }),
+  ]);
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
@@ -49,6 +53,78 @@ export default async function AdminSubscriptionsPage() {
         espèces ou par mobile money hors ligne.
       </p>
 
+      <h2 className="mt-8 text-lg font-semibold text-bordeaux">Formules de la box</h2>
+      <p className="text-sm text-foreground/60">
+        Modifiez les prix et les formules — les changements sont visibles
+        immédiatement sur la page Box du site.
+      </p>
+      <div className="mt-3 grid gap-4 sm:grid-cols-2">
+        {boxPlans.map((plan) => (
+          <form
+            key={plan.id}
+            action={updateBoxPlanAction}
+            className="rounded-lg border border-bordeaux/20 bg-beige p-4"
+          >
+            <input type="hidden" name="planId" value={plan.id} />
+            <label className="block text-xs text-foreground/60">
+              Nom de la formule
+              <input
+                name="name"
+                defaultValue={plan.name}
+                required
+                className="mt-1 w-full rounded border border-bordeaux/30 px-2 py-1.5 text-sm"
+              />
+            </label>
+            <div className="mt-2 flex gap-3">
+              <label className="flex-1 text-xs text-foreground/60">
+                Prix (FCFA)
+                <input
+                  name="priceCfa"
+                  type="number"
+                  min={0}
+                  defaultValue={plan.priceCfa}
+                  required
+                  className="mt-1 w-full rounded border border-bordeaux/30 px-2 py-1.5 text-sm"
+                />
+              </label>
+              <label className="w-24 text-xs text-foreground/60">
+                Durée (mois)
+                <input
+                  name="billingPeriodMonths"
+                  type="number"
+                  min={1}
+                  defaultValue={plan.billingPeriodMonths}
+                  required
+                  className="mt-1 w-full rounded border border-bordeaux/30 px-2 py-1.5 text-sm"
+                />
+              </label>
+            </div>
+            <label className="mt-2 block text-xs text-foreground/60">
+              Description
+              <textarea
+                name="description"
+                defaultValue={plan.description}
+                rows={2}
+                className="mt-1 w-full rounded border border-bordeaux/30 px-2 py-1.5 text-sm"
+              />
+            </label>
+            <div className="mt-3 flex items-center justify-between">
+              <label className="flex items-center gap-2 text-xs">
+                <input type="checkbox" name="isActive" defaultChecked={plan.isActive} />
+                Visible sur le site
+              </label>
+              <button
+                type="submit"
+                className="rounded border border-gold bg-bordeaux px-3 py-1.5 text-xs font-medium text-gold hover:bg-bordeaux-dark"
+              >
+                Enregistrer
+              </button>
+            </div>
+          </form>
+        ))}
+      </div>
+
+      <h2 className="mt-10 text-lg font-semibold text-bordeaux">Abonnements des clients</h2>
       <div className="mt-6 overflow-x-auto">
         <table className="w-full min-w-[720px] text-left text-sm">
           <thead>

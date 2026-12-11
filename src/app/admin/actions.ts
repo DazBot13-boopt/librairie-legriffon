@@ -343,6 +343,31 @@ export async function activateSubscriptionAction(formData: FormData) {
   revalidatePath("/compte");
 }
 
+export async function updateBoxPlanAction(formData: FormData) {
+  await requireAdmin();
+  const planId = String(formData.get("planId") ?? "");
+  if (!planId) return;
+
+  const name = String(formData.get("name") ?? "").trim();
+  const description = String(formData.get("description") ?? "").trim();
+  const priceCfa = Math.round(Number(formData.get("priceCfa")));
+  const billingPeriodMonths = Math.max(
+    1,
+    Math.round(Number(formData.get("billingPeriodMonths") ?? 1)),
+  );
+  const isActive = formData.get("isActive") === "on";
+
+  if (!name || !Number.isFinite(priceCfa) || priceCfa < 0) return;
+
+  await prisma.boxPlan.update({
+    where: { id: planId },
+    data: { name, description, priceCfa, billingPeriodMonths, isActive },
+  });
+
+  revalidatePath("/admin/abonnements");
+  revalidatePath("/box");
+}
+
 export async function cancelSubscriptionAdminAction(formData: FormData) {
   await requireAdmin();
   const subscriptionId = String(formData.get("subscriptionId") ?? "");
