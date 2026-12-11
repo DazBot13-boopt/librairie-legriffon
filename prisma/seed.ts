@@ -18,6 +18,7 @@ type ProductSeed = {
   priceCfa: number;
   stock: number;
   author?: string;
+  imageUrl?: string;
 };
 
 type CategorySeed = {
@@ -33,6 +34,15 @@ const LIBRAIRIE: CategorySeed[] = [
     name: "Astrologie",
     order: 1,
     products: [
+      {
+        slug: "morin-remarques-astrologiques",
+        name: "Remarques astrologiques",
+        description: "Le classique de l'astrologie de Jean-Baptiste Morin.",
+        priceCfa: 8000,
+        stock: 5,
+        author: "Jean-Baptiste Morin",
+        imageUrl: "/couvertures/livre-10.jpg",
+      },
       {
         slug: "theme-astral-guide-pratique",
         name: "Le thème astral, guide pratique",
@@ -58,6 +68,69 @@ const LIBRAIRIE: CategorySeed[] = [
     name: "Kabbale",
     order: 2,
     products: [
+      {
+        slug: "kabaleb-cle-nouvelle-dimension",
+        name: "La clé d'une nouvelle dimension",
+        description: "Un enseignement de la Kabbale pour ouvrir une nouvelle dimension de conscience.",
+        priceCfa: 6500,
+        stock: 10,
+        author: "Kabaleb",
+        imageUrl: "/couvertures/livre-02.jpg",
+      },
+      {
+        slug: "halevy-pensee-hebraique",
+        name: "La pensée hébraïque",
+        description: "Introduction à la pensée hébraïque et à sa vision du monde.",
+        priceCfa: 7000,
+        stock: 8,
+        author: "Marc Halévy",
+        imageUrl: "/couvertures/livre-03.jpg",
+      },
+      {
+        slug: "kabaleb-lumiere-evangiles",
+        name: "La lumière des Évangiles",
+        description: "Lecture kabbalistique des Évangiles.",
+        priceCfa: 6500,
+        stock: 10,
+        author: "Kabaleb",
+        imageUrl: "/couvertures/livre-05.jpg",
+      },
+      {
+        slug: "kuassi-ain-soph",
+        name: "Aïn Soph",
+        description: "Étude de l'Aïn Soph, l'infini divin dans la tradition kabbalistique.",
+        priceCfa: 6000,
+        stock: 12,
+        author: "Sylvain Kuassi",
+        imageUrl: "/couvertures/livre-08.jpg",
+      },
+      {
+        slug: "kuassi-invocations-merkabas",
+        name: "Invocations des Merkabas",
+        description: "Invocations et travail spirituel avec les Merkabas.",
+        priceCfa: 6000,
+        stock: 10,
+        author: "Sylvain Kuassi",
+        imageUrl: "/couvertures/livre-13.jpg",
+      },
+      {
+        slug: "berg-pouvoir-aleph-beth-t2",
+        name: "Le pouvoir de l'Aleph-Beth — tome 2",
+        description: "L'énergie des lettres hébraïques, tome 2.",
+        priceCfa: 7500,
+        stock: 7,
+        author: "Philip Berg",
+        imageUrl: "/couvertures/livre-17.jpg",
+      },
+      {
+        slug: "berg-premiers-pas-kabbale-t3",
+        name: "Les premiers pas dans la Kabbale — tome 3",
+        description: "Initiation à la Kabbale, tome 3.",
+        priceCfa: 7500,
+        stock: 7,
+        author: "Philip Berg",
+        imageUrl: "/couvertures/livre-20.jpg",
+      },
       {
         slug: "arbre-de-vie-initiation",
         name: "L'arbre de vie, initiation",
@@ -184,6 +257,15 @@ const LIBRAIRIE: CategorySeed[] = [
     order: 8,
     products: [
       {
+        slug: "kabaleb-prieres-forces-mal",
+        name: "Prières contre les forces du mal",
+        description: "Prières de protection contre les forces du mal.",
+        priceCfa: 5000,
+        stock: 12,
+        author: "Kabaleb",
+        imageUrl: "/couvertures/livre-12.jpg",
+      },
+      {
         slug: "livre-des-prieres-de-protection",
         name: "Le livre des prières de protection",
         description:
@@ -259,6 +341,24 @@ const LIBRAIRIE: CategorySeed[] = [
     order: 6,
     products: [
       {
+        slug: "bersez-poudres-encens-magiques",
+        name: "Les poudres et encens magiques",
+        description: "Recettes et usages des poudres et encens rituels.",
+        priceCfa: 5000,
+        stock: 12,
+        author: "Jacques Bersez",
+        imageUrl: "/couvertures/livre-01.jpg",
+      },
+      {
+        slug: "estissac-herbes-poudres-magiques",
+        name: "Herbes et poudres magiques",
+        description: "Guide pratique des herbes et poudres utilisées en magie.",
+        priceCfa: 5000,
+        stock: 10,
+        author: "Mikhaël Estissac",
+        imageUrl: "/couvertures/livre-14.jpg",
+      },
+      {
         slug: "grand-livre-des-rituels-de-protection",
         name: "Grand livre des rituels de protection",
         description: "Recueil de rituels de protection et de purification.",
@@ -273,6 +373,100 @@ const LIBRAIRIE: CategorySeed[] = [
         priceCfa: 6000,
         stock: 11,
         author: "F. Houinsou",
+      },
+    ],
+  },
+  {
+    slug: "spiritualite",
+    name: "Spiritualité",
+    order: 11,
+    products: [
+      {
+        slug: "amoussou-afrique-combat",
+        name: "Afrique combat",
+        description: "Essai sur le combat spirituel et le destin de l'Afrique.",
+        priceCfa: 5000,
+        stock: 10,
+        author: "Bruno Amoussou",
+        imageUrl: "/couvertures/livre-04.jpg",
+      },
+      {
+        slug: "kahn-xxie-siecle",
+        name: "XXIe siècle",
+        description: "Réflexions spirituelles pour le XXIe siècle.",
+        priceCfa: 5500,
+        stock: 9,
+        author: "Olivier Kahn",
+        imageUrl: "/couvertures/livre-06.jpg",
+      },
+      {
+        slug: "koffi-aza-sedegbedo",
+        name: "Sedegbedo",
+        description: "Enseignement spirituel africain.",
+        priceCfa: 5000,
+        stock: 10,
+        author: "Koffi Aza",
+        imageUrl: "/couvertures/livre-07.jpg",
+      },
+      {
+        slug: "malenfant-lois-divines",
+        name: "Les lois divines",
+        description: "Comprendre et appliquer les lois divines au quotidien.",
+        priceCfa: 5500,
+        stock: 10,
+        author: "Karine Malenfant",
+        imageUrl: "/couvertures/livre-09.jpg",
+      },
+      {
+        slug: "lombardo-alchimie-richesse",
+        name: "L'alchimie de la richesse",
+        description: "Les principes alchimiques appliqués à la prospérité.",
+        priceCfa: 6000,
+        stock: 8,
+        author: "Simon Lombardo",
+        imageUrl: "/couvertures/livre-11.jpg",
+      },
+      {
+        slug: "bancourt-livre-des-morts",
+        name: "Le livre des morts",
+        description: "Étude du livre des morts et du voyage de l'âme.",
+        priceCfa: 6000,
+        stock: 8,
+        author: "Pascal Bancourt",
+        imageUrl: "/couvertures/livre-15.jpg",
+      },
+      {
+        slug: "walsch-conversations-avec-dieu",
+        name: "Conversations avec Dieu",
+        description: "Le best-seller spirituel de Neale Donald Walsch.",
+        priceCfa: 7000,
+        stock: 6,
+        author: "Neale Donald Walsch",
+        imageUrl: "/couvertures/livre-16.jpg",
+      },
+      {
+        slug: "brunton-realite-interieure",
+        name: "La réalité intérieure",
+        description: "La quête de la réalité intérieure selon Paul Brunton.",
+        priceCfa: 6500,
+        stock: 7,
+        author: "Paul Brunton",
+        imageUrl: "/couvertures/livre-19.jpg",
+      },
+    ],
+  },
+  {
+    slug: "textes-sacres",
+    name: "Textes sacrés",
+    order: 12,
+    products: [
+      {
+        slug: "le-saint-coran",
+        name: "Le Saint Coran",
+        description: "Édition française du Saint Coran.",
+        priceCfa: 7000,
+        stock: 8,
+        imageUrl: "/couvertures/livre-18.jpg",
       },
     ],
   },
@@ -636,6 +830,7 @@ async function seedSection(
           priceCfa: product.priceCfa,
           stock: product.stock,
           author: product.author,
+          imageUrl: product.imageUrl,
           categoryId: category.id,
         },
         create: {
@@ -645,6 +840,7 @@ async function seedSection(
           priceCfa: product.priceCfa,
           stock: product.stock,
           author: product.author,
+          imageUrl: product.imageUrl,
           categoryId: category.id,
         },
       });
