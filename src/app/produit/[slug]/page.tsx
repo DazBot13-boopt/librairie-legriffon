@@ -39,6 +39,15 @@ export default async function ProductPage(props: PageProps<"/produit/[slug]">) {
         ← {product.category.name}
       </Link>
 
+      {product.imageUrl && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={product.imageUrl}
+          alt={product.name}
+          className="mt-6 w-full max-w-xs rounded-lg object-cover shadow-md"
+        />
+      )}
+
       <h1 className="mt-4 text-3xl font-semibold text-bordeaux">{product.name}</h1>
       {product.author && (
         <p className="mt-1 text-foreground/60">{product.author}</p>

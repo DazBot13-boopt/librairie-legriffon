@@ -9,6 +9,14 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <div className="flex flex-col rounded-lg border border-bordeaux/20 bg-beige p-4">
       <Link href={`/produit/${product.slug}`} className="flex-1">
+        {product.imageUrl && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={product.imageUrl}
+            alt={product.name}
+            className="mb-3 aspect-[3/4] w-full rounded-md object-cover"
+          />
+        )}
         <h3 className="font-semibold text-bordeaux">{product.name}</h3>
         {product.author && (
           <p className="mt-1 text-xs text-foreground/60">{product.author}</p>
