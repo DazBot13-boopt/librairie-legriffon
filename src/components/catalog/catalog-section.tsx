@@ -27,43 +27,46 @@ export async function CatalogSection({
     getProductsForSection(section, filters),
   ]);
 
+  const heading = filters.category
+    ? categories.find((c) => c.slug === filters.category)?.name ?? title
+    : title;
+
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12">
-      <h1 className="text-3xl font-semibold text-bordeaux">
-        {filters.category
-          ? categories.find((c) => c.slug === filters.category)?.name ?? title
-          : title}
-      </h1>
+    <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <p className="kicker">Le catalogue</p>
+      <h1 className="mt-3 font-serif text-4xl font-semibold text-brand-deep sm:text-5xl">{heading}</h1>
+      <div className="goldrule mt-6" />
 
       {!filters.category ? (
-        // Entrée dans la rubrique : on présente d'abord les catégories plutôt
-        // qu'un listing mélangé de tous les produits — chaque catégorie mène
-        // à sa propre liste (?categorie=<slug>).
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        // Entrée dans la rubrique : on présente d'abord les catégories.
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {categories.map((category) => (
             <Link
               key={category.id}
               href={`${basePath}?categorie=${category.slug}`}
-              className="group rounded-lg border border-bordeaux/25 bg-beige p-5 transition-colors hover:border-gold hover:bg-bordeaux"
+              className="mystic-card group flex items-center justify-between p-6"
             >
-              <h2 className="text-lg font-semibold text-bordeaux group-hover:text-gold">
-                {category.name}
-              </h2>
-              <p className="mt-1 text-sm text-foreground/60 group-hover:text-beige/80">
-                {category.productCount} article{category.productCount > 1 ? "s" : ""}
-              </p>
+              <div>
+                <h2 className="font-serif text-xl font-semibold text-parchment group-hover:text-brand-deep">
+                  {category.name}
+                </h2>
+                <p className="mt-1 text-sm text-parchment/55">
+                  {category.productCount} article{category.productCount > 1 ? "s" : ""}
+                </p>
+              </div>
+              <span aria-hidden="true" className="text-brand transition-transform group-hover:translate-x-1">→</span>
             </Link>
           ))}
         </div>
       ) : (
         <>
           <div className="mt-6">
-            <Link href={basePath} className="text-sm text-bordeaux underline hover:text-gold">
+            <Link href={basePath} className="text-sm text-brand underline-offset-4 hover:text-brand-deep hover:underline">
               ← Toutes les catégories
             </Link>
           </div>
 
-          <div className="mt-4">
+          <div className="mt-5">
             <FilterBar
               basePath={basePath}
               categories={categories}
@@ -73,9 +76,9 @@ export async function CatalogSection({
           </div>
 
           {products.length === 0 ? (
-            <p className="text-foreground/60">Aucun produit ne correspond à ces critères.</p>
+            <p className="mt-6 text-parchment/60">Aucun produit ne correspond à ces critères.</p>
           ) : (
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-2 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {products.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}

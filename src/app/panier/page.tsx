@@ -11,31 +11,28 @@ export default async function PanierPage() {
   );
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12">
-      <h1 className="text-3xl font-semibold text-bordeaux">Mon panier</h1>
+    <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
+      <p className="kicker">Votre sélection</p>
+      <h1 className="mt-3 font-serif text-4xl font-semibold text-brand-deep sm:text-5xl">Mon panier</h1>
+      <div className="goldrule mt-6" />
 
       {cart.items.length === 0 ? (
-        <p className="mt-6 text-foreground/70">
+        <p className="mt-8 text-parchment/70">
           Votre panier est vide.{" "}
-          <Link href="/librairie" className="text-bordeaux underline">
+          <Link href="/librairie" className="text-brand underline-offset-4 hover:underline">
             Découvrir la librairie
           </Link>
         </p>
       ) : (
         <>
-          <ul className="mt-6 divide-y divide-bordeaux/10">
+          <ul className="mt-8 divide-y divide-line/70">
             {cart.items.map((item) => (
-              <li key={item.id} className="flex flex-wrap items-center gap-4 py-4">
+              <li key={item.id} className="flex flex-wrap items-center gap-4 py-5">
                 <div className="flex-1">
-                  <Link
-                    href={`/produit/${item.product.slug}`}
-                    className="font-medium text-bordeaux"
-                  >
+                  <Link href={`/produit/${item.product.slug}`} className="font-serif text-lg font-semibold text-parchment hover:text-brand-deep">
                     {item.product.name}
                   </Link>
-                  <p className="text-sm text-foreground/60">
-                    {formatCfa(item.product.priceCfa)} / unité
-                  </p>
+                  <p className="text-sm text-parchment/55">{formatCfa(item.product.priceCfa)} / unité</p>
                 </div>
 
                 <form action={updateCartItemAction} className="flex items-center gap-2">
@@ -46,43 +43,31 @@ export default async function PanierPage() {
                     min={1}
                     max={item.product.stock}
                     defaultValue={item.quantity}
-                    className="w-16 rounded border border-bordeaux/30 px-2 py-1 text-sm"
+                    className="field-control w-16 py-1.5 text-sm"
                   />
-                  <button
-                    type="submit"
-                    className="rounded border border-bordeaux/30 px-2 py-1 text-xs"
-                  >
-                    Mettre à jour
-                  </button>
+                  <button type="submit" className="btn-ghost px-3 py-1.5 text-xs">Mettre à jour</button>
                 </form>
 
                 <form action={removeCartItemAction}>
                   <input type="hidden" name="itemId" value={item.id} />
-                  <button type="submit" className="text-xs text-bordeaux underline">
-                    Retirer
-                  </button>
+                  <button type="submit" className="text-xs text-parchment/60 underline-offset-4 hover:text-brand-deep hover:underline">Retirer</button>
                 </form>
 
-                <span className="w-24 text-right font-medium">
+                <span className="w-24 text-right font-serif text-lg font-semibold text-brand">
                   {formatCfa(item.product.priceCfa * item.quantity)}
                 </span>
               </li>
             ))}
           </ul>
 
-          <div className="mt-6 flex items-center justify-between border-t border-bordeaux/20 pt-4">
-            <span className="text-lg font-semibold">Sous-total</span>
-            <span className="text-lg font-semibold">{formatCfa(subtotal)}</span>
+          <div className="mt-8 flex items-center justify-between border-t border-line pt-5">
+            <span className="font-serif text-xl font-semibold text-parchment">Sous-total</span>
+            <span className="font-serif text-xl font-semibold text-brand">{formatCfa(subtotal)}</span>
           </div>
-          <p className="mt-1 text-xs text-foreground/60">
-            Frais de livraison calculés à l&apos;étape suivante.
-          </p>
+          <p className="mt-1 text-xs text-parchment/55">Frais de livraison calculés à l&apos;étape suivante.</p>
 
-          <Link
-            href="/commande"
-            className="mt-6 inline-block rounded border border-gold bg-bordeaux px-6 py-2.5 font-medium text-gold hover:bg-bordeaux-dark"
-          >
-            Passer commande
+          <Link href="/commande" className="btn-gold mt-8 px-7 py-3 text-sm">
+            Passer commande <span aria-hidden="true">→</span>
           </Link>
         </>
       )}

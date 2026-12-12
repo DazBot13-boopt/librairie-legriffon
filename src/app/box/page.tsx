@@ -9,38 +9,34 @@ export default async function BoxPage() {
   });
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-12">
-      <h1 className="text-3xl font-semibold text-bordeaux">Box Le Griffon</h1>
-      <p className="mt-2 text-foreground/70">
-        Chaque mois : un livre, une pierre et une bougie thématique, choisis
-        pour accompagner votre pratique.
+    <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
+      <p className="kicker">Abonnement</p>
+      <h1 className="mt-3 font-serif text-4xl font-semibold text-brand-deep sm:text-5xl">La Box Le Griffon</h1>
+      <p className="mt-4 max-w-2xl font-serif text-lg italic leading-relaxed text-parchment/70">
+        Chaque mois : un livre, une pierre et une bougie thématique, choisis pour accompagner votre pratique.
       </p>
+      <div className="goldrule mt-6" />
 
-      <div className="mt-8 grid gap-6 sm:grid-cols-3">
+      <div className="mt-10 grid gap-6 sm:grid-cols-3">
         {plans.map((plan) => (
-          <div
-            key={plan.id}
-            className="flex flex-col rounded-lg border border-bordeaux/20 bg-beige p-6"
-          >
-            <h2 className="text-xl font-semibold text-bordeaux">{plan.name}</h2>
-            <p className="mt-2 flex-1 text-sm text-foreground/70">{plan.description}</p>
-            <p className="mt-4 text-2xl font-semibold">{formatCfa(plan.priceCfa)}</p>
-            <p className="text-xs text-foreground/60">
-              tous les {plan.billingPeriodMonths}{" "}
-              {plan.billingPeriodMonths > 1 ? "mois" : "mois"}
+          <div key={plan.id} className="mystic-card flex flex-col p-7 text-center">
+            <h2 className="font-serif text-xl font-semibold text-brand-deep">{plan.name}</h2>
+            <p className="mt-2 flex-1 text-sm text-parchment/65">{plan.description}</p>
+            <p className="mt-5 font-serif text-3xl font-semibold text-brand">{formatCfa(plan.priceCfa)}</p>
+            <p className="text-xs text-parchment/50">
+              tous les {plan.billingPeriodMonths} {plan.billingPeriodMonths > 1 ? "mois" : "mois"}
             </p>
-            <div className="mt-4">
+            <div className="mt-5">
               <SubscribeForm boxPlanId={plan.id} />
             </div>
           </div>
         ))}
       </div>
 
-      <p className="mt-8 text-sm text-foreground/60">
-        Le renouvellement se fait manuellement depuis votre compte (le
-        prélèvement automatique n&apos;est pas encore confirmé techniquement
-        avec notre prestataire de paiement) : vous recevrez l&apos;accès à
-        chaque nouvelle période après chaque paiement.
+      <p className="mt-10 max-w-2xl text-sm leading-relaxed text-parchment/55">
+        Le renouvellement se fait manuellement depuis votre compte (le prélèvement automatique n&apos;est pas
+        encore confirmé techniquement avec notre prestataire de paiement) : vous recevrez l&apos;accès à chaque
+        nouvelle période après chaque paiement.
       </p>
     </div>
   );

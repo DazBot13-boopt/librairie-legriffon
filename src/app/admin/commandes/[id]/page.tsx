@@ -45,7 +45,7 @@ export default async function AdminOrderDetailPage({
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
-      <Link href="/admin/commandes" className="text-sm text-bordeaux underline hover:text-gold">
+      <Link href="/admin/commandes" className="text-sm text-bordeaux underline hover:text-brand">
         ← Commandes
       </Link>
 

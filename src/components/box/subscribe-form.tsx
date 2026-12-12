@@ -9,12 +9,8 @@ export function SubscribeForm({ boxPlanId }: { boxPlanId: string }) {
   return (
     <form action={action}>
       <input type="hidden" name="boxPlanId" value={boxPlanId} />
-      {state?.message && <p className="mb-2 text-sm text-bordeaux">{state.message}</p>}
-      <button
-        type="submit"
-        disabled={pending}
-        className="w-full rounded border border-gold bg-bordeaux px-4 py-2 font-medium text-gold disabled:opacity-60 hover:bg-bordeaux-dark"
-      >
+      {state?.message && <p className="mb-2 text-sm text-brand-deep">{state.message}</p>}
+      <button type="submit" disabled={pending} className="btn-gold w-full px-4 py-2.5 text-sm disabled:opacity-60">
         {pending ? "Abonnement…" : "S'abonner"}
       </button>
     </form>

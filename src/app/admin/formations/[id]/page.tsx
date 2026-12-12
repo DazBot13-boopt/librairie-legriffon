@@ -34,7 +34,7 @@ export default async function EditTrainingPage({
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
-      <Link href="/admin/formations" className="text-sm text-bordeaux underline hover:text-gold">
+      <Link href="/admin/formations" className="text-sm text-bordeaux underline hover:text-brand">
         ← Formations
       </Link>
       <h1 className="mt-2 text-2xl font-semibold text-bordeaux">Modifier : {training.title}</h1>

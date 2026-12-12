@@ -20,24 +20,23 @@ export default async function CommandePage() {
   );
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12">
-      <h1 className="text-3xl font-semibold text-bordeaux">Passer commande</h1>
+    <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
+      <p className="kicker">Dernière étape</p>
+      <h1 className="mt-3 font-serif text-4xl font-semibold text-brand-deep sm:text-5xl">Passer commande</h1>
 
-      <section className="mt-6 rounded-lg border border-bordeaux/20 bg-beige p-4">
-        <h2 className="font-semibold">Récapitulatif</h2>
-        <ul className="mt-2 space-y-1 text-sm">
+      <section className="mystic-card mt-8 p-6">
+        <h2 className="font-serif text-lg font-semibold text-brand-deep">Récapitulatif</h2>
+        <ul className="mt-3 space-y-1.5 text-sm text-parchment/80">
           {cart.items.map((item) => (
             <li key={item.id} className="flex justify-between">
-              <span>
-                {item.product.name} × {item.quantity}
-              </span>
-              <span>{formatCfa(item.product.priceCfa * item.quantity)}</span>
+              <span>{item.product.name} × {item.quantity}</span>
+              <span className="tabular-nums text-parchment">{formatCfa(item.product.priceCfa * item.quantity)}</span>
             </li>
           ))}
         </ul>
-        <div className="mt-2 flex justify-between border-t border-bordeaux/20 pt-2 font-medium">
-          <span>Sous-total</span>
-          <span>{formatCfa(subtotal)}</span>
+        <div className="mt-3 flex justify-between border-t border-line pt-3 font-serif font-semibold">
+          <span className="text-parchment">Sous-total</span>
+          <span className="text-brand">{formatCfa(subtotal)}</span>
         </div>
       </section>
 

@@ -44,7 +44,7 @@ export default async function AdminSubscriptionsPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
-      <Link href="/admin" className="text-sm text-bordeaux underline hover:text-gold">
+      <Link href="/admin" className="text-sm text-bordeaux underline hover:text-brand">
         ← Administration
       </Link>
       <h1 className="mt-2 text-2xl font-semibold text-bordeaux">Abonnements Box</h1>
@@ -115,7 +115,7 @@ export default async function AdminSubscriptionsPage() {
               </label>
               <button
                 type="submit"
-                className="rounded border border-gold bg-bordeaux px-3 py-1.5 text-xs font-medium text-gold hover:bg-bordeaux-dark"
+                className="rounded border border-gold bg-bordeaux px-3 py-1.5 text-xs font-medium text-brand hover:bg-bordeaux-dark"
               >
                 Enregistrer
               </button>

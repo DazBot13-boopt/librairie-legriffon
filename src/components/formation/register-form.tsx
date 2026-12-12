@@ -9,12 +9,8 @@ export function RegisterForm({ trainingId }: { trainingId: string }) {
   return (
     <form action={action}>
       <input type="hidden" name="trainingId" value={trainingId} />
-      {state?.message && <p className="mb-3 text-sm text-bordeaux">{state.message}</p>}
-      <button
-        type="submit"
-        disabled={pending}
-        className="rounded border border-gold bg-bordeaux px-6 py-2.5 font-medium text-gold disabled:opacity-60 hover:bg-bordeaux-dark"
-      >
+      {state?.message && <p className="mb-3 text-sm text-brand-deep">{state.message}</p>}
+      <button type="submit" disabled={pending} className="btn-gold px-6 py-3 text-sm disabled:opacity-60">
         {pending ? "Inscription…" : "S'inscrire et payer"}
       </button>
     </form>

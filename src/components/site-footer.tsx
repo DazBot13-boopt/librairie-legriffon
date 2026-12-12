@@ -2,39 +2,49 @@ import Link from "next/link";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-bordeaux text-beige">
-      <div className="mx-auto max-w-5xl px-4 py-8">
-        <div className="grid gap-6 sm:grid-cols-3">
-          <div>
-            <p className="text-lg font-semibold tracking-wide text-gold">Le Griffon</p>
-            <p className="mt-2 text-xs leading-relaxed text-beige/80">
-              Librairie ésotérique — Diététiques, commerce général et divers.
-              <br />
-              Cotonou, Bénin
+    <footer className="starfield mt-auto bg-night text-cream">
+      <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6">
+        <div className="grid gap-10 sm:grid-cols-[1.5fr_1fr_1fr]">
+          <div className="max-w-sm">
+            <div className="flex items-center gap-2.5">
+              <span aria-hidden="true" className="grid size-9 place-items-center rounded-full border border-gold/50 text-gold">
+                <svg viewBox="0 0 24 24" fill="none" className="size-5">
+                  <path d="M12 2l2.3 5.6L20 8l-4 4 1 6-5-3-5 3 1-6-4-4 5.7-.4L12 2z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
+                </svg>
+              </span>
+              <span className="engraved text-xl text-cream">Le Griffon</span>
+            </div>
+            <p className="mt-4 font-serif text-base italic leading-relaxed text-cream/75">
+              Librairie ésotérique — savoirs ancestraux, bien-être et transformation intérieure.
+              Cotonou, Bénin.
             </p>
           </div>
+
           <div>
-            <p className="text-sm font-semibold text-gold">Boutique</p>
-            <ul className="mt-2 space-y-1 text-xs text-beige/80">
-              <li><Link href="/librairie" className="hover:text-gold">Librairie</Link></li>
-              <li><Link href="/dietetique" className="hover:text-gold">Diététique</Link></li>
-              <li><Link href="/fournitures" className="hover:text-gold">Fournitures</Link></li>
-              <li><Link href="/formation" className="hover:text-gold">Formations</Link></li>
-              <li><Link href="/box" className="hover:text-gold">Box mensuelle</Link></li>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold">Boutique</p>
+            <ul className="mt-4 space-y-2.5 text-sm text-cream/85">
+              <li><Link href="/librairie" className="transition-colors hover:text-gold">Librairie</Link></li>
+              <li><Link href="/dietetique" className="transition-colors hover:text-gold">Diététique</Link></li>
+              <li><Link href="/fournitures" className="transition-colors hover:text-gold">Fournitures</Link></li>
+              <li><Link href="/formation" className="transition-colors hover:text-gold">Formations</Link></li>
+              <li><Link href="/box" className="transition-colors hover:text-gold">Box mensuelle</Link></li>
             </ul>
           </div>
+
           <div>
-            <p className="text-sm font-semibold text-gold">Informations légales</p>
-            <ul className="mt-2 space-y-1 text-xs text-beige/80">
-              <li><Link href="/confidentialite" className="hover:text-gold">Politique de confidentialité</Link></li>
-              <li><Link href="/cgv" className="hover:text-gold">Conditions générales de vente</Link></li>
-              <li><Link href="/mentions-legales" className="hover:text-gold">Mentions légales</Link></li>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold">Informations</p>
+            <ul className="mt-4 space-y-2.5 text-sm text-cream/85">
+              <li><Link href="/confidentialite" className="transition-colors hover:text-gold">Confidentialité</Link></li>
+              <li><Link href="/cgv" className="transition-colors hover:text-gold">Conditions de vente</Link></li>
+              <li><Link href="/mentions-legales" className="transition-colors hover:text-gold">Mentions légales</Link></li>
             </ul>
           </div>
         </div>
-        <div className="mt-6 border-t border-gold/20 pt-4 text-center text-xs text-beige/60">
+
+        <div className="goldrule mt-12" />
+        <p className="mt-6 text-center text-[11px] tracking-wide text-cream/55">
           © {new Date().getFullYear()} Le Griffon — RCCM RB/ABC/22 A 82600 — IFU 0202011950344
-        </div>
+        </p>
       </div>
     </footer>
   );

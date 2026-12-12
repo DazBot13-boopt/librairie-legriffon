@@ -7,8 +7,6 @@ import { prisma } from "@/lib/prisma";
  * panier (avec compteur d'articles) puis WhatsApp au-dessus.
  */
 export async function FloatingButtons() {
-  // Le numéro vient des réglages admin (base de données) ; la variable
-  // d'environnement WHATSAPP_NUMBER sert encore de repli éventuel.
   const [cartCount, whatsappSetting] = await Promise.all([
     getCartItemCount(),
     prisma.siteSetting.findUnique({ where: { key: "whatsapp_number" } }),
@@ -34,7 +32,7 @@ export async function FloatingButtons() {
       <Link
         href="/panier"
         aria-label={`Panier${cartCount > 0 ? `, ${cartCount} article${cartCount > 1 ? "s" : ""}` : ""}`}
-        className="relative flex h-14 w-14 items-center justify-center rounded-full border-2 border-gold bg-bordeaux text-gold shadow-xl transition hover:scale-105 hover:bg-bordeaux-dark"
+        className="relative flex h-14 w-14 items-center justify-center rounded-full border border-brand bg-brand text-cream shadow-xl transition hover:scale-105 hover:bg-brand-deep"
       >
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-7 w-7" aria-hidden>
           <circle cx="9" cy="20" r="1.5" />
@@ -42,7 +40,7 @@ export async function FloatingButtons() {
           <path d="M3 3h2l2.4 12.2a1 1 0 001 .8h8.9a1 1 0 001-.76L20 8H6" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
         {cartCount > 0 && (
-          <span className="absolute -right-1 -top-1 flex h-6 min-w-6 items-center justify-center rounded-full bg-gold px-1 text-xs font-bold text-bordeaux">
+          <span className="absolute -right-1 -top-1 flex h-6 min-w-6 items-center justify-center rounded-full bg-gold px-1 text-xs font-bold text-night">
             {cartCount}
           </span>
         )}

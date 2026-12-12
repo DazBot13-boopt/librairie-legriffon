@@ -44,7 +44,7 @@ export function AddToCartForm({
       <input type="hidden" name="productId" value={productId} />
       {showQuantity ? (
         <>
-          <label htmlFor="quantity" className="text-sm">
+          <label htmlFor="quantity" className="text-sm text-parchment/80">
             Quantité
           </label>
           <input
@@ -54,7 +54,7 @@ export function AddToCartForm({
             min={1}
             max={maxStock}
             defaultValue={1}
-            className="w-20 rounded border border-bordeaux/30 px-2 py-1.5 text-sm"
+            className="field-control w-24"
           />
         </>
       ) : (
@@ -63,14 +63,14 @@ export function AddToCartForm({
       <button
         type="submit"
         disabled={pending || added}
-        className={`rounded border font-medium transition-all duration-200 ${
-          compact ? "px-3 py-1.5 text-xs" : "px-5 py-2 text-sm"
+        className={`inline-flex items-center justify-center rounded-md font-semibold transition-all duration-200 ${
+          compact ? "px-3.5 py-1.5 text-xs" : "px-5 py-2.5 text-sm"
         } ${
           added
-            ? "scale-105 border-gold bg-bordeaux text-gold shadow-md"
+            ? "scale-105 border border-gold bg-gold/15 text-brand-deep"
             : pending
-              ? "cursor-wait border-gold/50 bg-gold/60 text-bordeaux-dark/60"
-              : "border-gold bg-gold font-semibold text-bordeaux-dark shadow-sm hover:bg-gold/85 hover:shadow active:scale-95"
+              ? "cursor-wait border border-gold/40 bg-gold/40 text-night/70"
+              : "btn-gold"
         }`}
       >
         {added ? "✓ Ajouté !" : pending ? "Ajout…" : "Ajouter au panier"}

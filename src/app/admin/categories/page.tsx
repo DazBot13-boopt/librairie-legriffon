@@ -21,7 +21,7 @@ export default async function AdminCategoriesPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
-      <Link href="/admin" className="text-sm text-bordeaux underline hover:text-gold">
+      <Link href="/admin" className="text-sm text-bordeaux underline hover:text-brand">
         ← Administration
       </Link>
       <h1 className="mt-2 text-2xl font-semibold text-bordeaux">Catégories</h1>

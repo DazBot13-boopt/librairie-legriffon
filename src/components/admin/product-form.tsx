@@ -115,7 +115,7 @@ export function ProductForm({
               type="file"
               accept="image/*"
               onChange={handleImageChange}
-              className="w-full rounded border border-bordeaux/30 bg-white px-3 py-2 text-sm file:mr-3 file:rounded file:border-0 file:bg-bordeaux file:px-3 file:py-1 file:text-xs file:text-gold"
+              className="w-full rounded border border-bordeaux/30 bg-white px-3 py-2 text-sm file:mr-3 file:rounded file:border-0 file:bg-bordeaux file:px-3 file:py-1 file:text-xs file:text-brand"
             />
             <p className="mt-1 text-xs text-foreground/50">
               Prends la photo directement avec ton téléphone ou choisis-la dans

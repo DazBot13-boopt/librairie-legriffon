@@ -18,7 +18,7 @@ export default async function AdminProductsPage(props: PageProps<"/admin/produit
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
-      <Link href="/admin" className="text-sm text-bordeaux underline hover:text-gold">
+      <Link href="/admin" className="text-sm text-bordeaux underline hover:text-brand">
         ← Administration
       </Link>
       <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
@@ -104,7 +104,7 @@ export default async function AdminProductsPage(props: PageProps<"/admin/produit
                 <td className="py-2 pr-3 text-right">
                   <Link
                     href={`/admin/produits/${product.id}`}
-                    className="text-sm text-bordeaux underline hover:text-gold"
+                    className="text-sm text-bordeaux underline hover:text-brand"
                   >
                     Modifier
                   </Link>

@@ -25,15 +25,10 @@ export default async function OrderConfirmationPage(
     include: { items: true, deliveryZone: true },
   });
 
-  // 404 plutôt que 403 : ne pas confirmer à un utilisateur qu'une commande
-  // existe si elle ne lui appartient pas (IDOR, cahier des charges 7.4).
   if (!order || order.userId !== user.id) {
     notFound();
   }
 
-  // Vérification active du paiement au retour du client : indispensable
-  // tant que le webhook FedaPay n'est pas en place (compte non vérifié),
-  // filet de sécurité ensuite.
   if (order.status === "PENDING" && order.fedapayTransactionId) {
     await syncTransactionStatus(order.fedapayTransactionId);
     order = (await prisma.order.findUnique({
@@ -43,50 +38,39 @@ export default async function OrderConfirmationPage(
   }
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-12">
-      <h1 className="text-3xl font-semibold text-bordeaux">Commande enregistrée</h1>
-      <p className="mt-2 text-foreground/70">
-        Commande n° {order.id.slice(-8).toUpperCase()}
-      </p>
-      <p className="mt-2 text-sm font-medium">
-        {STATUS_MESSAGE[order.status] ?? order.status}
-      </p>
+    <div className="mx-auto max-w-2xl px-4 py-14 sm:px-6">
+      <p className="kicker">Merci</p>
+      <h1 className="mt-3 font-serif text-4xl font-semibold text-brand-deep sm:text-5xl">Commande enregistrée</h1>
+      <p className="mt-3 text-parchment/70">Commande n° {order.id.slice(-8).toUpperCase()}</p>
+      <p className="mt-3 font-serif text-lg italic text-brand-deep">{STATUS_MESSAGE[order.status] ?? order.status}</p>
 
-      <ul className="mt-6 space-y-1 text-sm">
-        {order.items.map((item) => (
-          <li key={item.id} className="flex justify-between">
-            <span>
-              {item.productName} × {item.quantity}
-            </span>
-            <span>{formatCfa(item.lineTotalCfa)}</span>
-          </li>
-        ))}
-      </ul>
+      <div className="mystic-card mt-7 p-6">
+        <ul className="space-y-1.5 text-sm text-parchment/80">
+          {order.items.map((item) => (
+            <li key={item.id} className="flex justify-between">
+              <span>{item.productName} × {item.quantity}</span>
+              <span className="tabular-nums text-parchment">{formatCfa(item.lineTotalCfa)}</span>
+            </li>
+          ))}
+        </ul>
 
-      <div className="mt-4 space-y-1 border-t border-bordeaux/20 pt-4 text-sm">
-        <div className="flex justify-between">
-          <span>Sous-total</span>
-          <span>{formatCfa(order.subtotalCfa)}</span>
-        </div>
-        <div className="flex justify-between">
-          <span>Livraison ({order.deliveryZone.name})</span>
-          <span>{formatCfa(order.deliveryFeeCfa)}</span>
-        </div>
-        <div className="flex justify-between text-base font-semibold">
-          <span>Total</span>
-          <span>{formatCfa(order.totalCfa)}</span>
+        <div className="mt-4 space-y-1.5 border-t border-line pt-4 text-sm text-parchment/80">
+          <div className="flex justify-between"><span>Sous-total</span><span className="tabular-nums">{formatCfa(order.subtotalCfa)}</span></div>
+          <div className="flex justify-between"><span>Livraison ({order.deliveryZone.name})</span><span className="tabular-nums">{formatCfa(order.deliveryFeeCfa)}</span></div>
+          <div className="flex justify-between border-t border-line pt-2 font-serif text-base font-semibold">
+            <span className="text-parchment">Total</span><span className="text-brand">{formatCfa(order.totalCfa)}</span>
+          </div>
         </div>
       </div>
 
       {!isFedaPayConfigured() && (
-        <p className="mt-6 rounded border border-gold/50 bg-beige p-4 text-sm text-foreground/70">
-          Le paiement en ligne (FedaPay) n&apos;est pas configuré sur cet
-          environnement : cette commande reste « en attente » jusqu&apos;à
-          ce qu&apos;un paiement soit confirmé manuellement.
+        <p className="mt-6 rounded-lg border border-gold/40 bg-surface p-4 text-sm text-parchment/70">
+          Le paiement en ligne (FedaPay) n&apos;est pas configuré sur cet environnement : cette commande reste
+          « en attente » jusqu&apos;à ce qu&apos;un paiement soit confirmé manuellement.
         </p>
       )}
 
-      <Link href="/compte" className="mt-6 inline-block text-bordeaux underline">
+      <Link href="/compte" className="mt-7 inline-block text-brand underline-offset-4 hover:text-brand-deep hover:underline">
         Voir mes commandes
       </Link>
     </div>

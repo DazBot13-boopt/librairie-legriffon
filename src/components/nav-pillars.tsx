@@ -11,17 +11,17 @@ export function NavPillars({
   const pathname = usePathname();
 
   return (
-    <nav className="flex flex-nowrap items-center gap-1 text-xs sm:gap-3 sm:text-sm">
+    <nav className="flex flex-nowrap items-center gap-1 sm:gap-2">
       {items.map((item) => {
         const active = pathname.startsWith(item.href);
         return (
           <Link
             key={item.href}
             href={item.href}
-            className={`whitespace-nowrap rounded px-2 py-1.5 sm:px-3 sm:py-2 ${
+            className={`whitespace-nowrap rounded-md px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors ${
               active
-                ? "border border-gold bg-bordeaux-dark font-medium text-gold"
-                : "text-beige hover:text-gold"
+                ? "bg-brand-soft text-brand-deep"
+                : "text-foreground/65 hover:text-brand"
             }`}
           >
             {item.label}

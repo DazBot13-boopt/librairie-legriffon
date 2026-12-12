@@ -38,7 +38,7 @@ export default async function AdminOrdersPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
-      <Link href="/admin" className="text-sm text-bordeaux underline hover:text-gold">
+      <Link href="/admin" className="text-sm text-bordeaux underline hover:text-brand">
         ← Administration
       </Link>
       <h1 className="mt-2 text-2xl font-semibold text-bordeaux">Commandes</h1>
@@ -78,7 +78,7 @@ export default async function AdminOrdersPage() {
                   </span>
                 </td>
                 <td className="py-2 pr-3 text-right">
-                  <Link href={`/admin/commandes/${order.id}`} className="text-bordeaux underline hover:text-gold">
+                  <Link href={`/admin/commandes/${order.id}`} className="text-bordeaux underline hover:text-brand">
                     Détail
                   </Link>
                 </td>

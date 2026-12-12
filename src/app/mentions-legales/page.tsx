@@ -54,7 +54,7 @@ export default function MentionsLegalesPage() {
           <h2 className="text-lg font-semibold text-bordeaux">Données personnelles</h2>
           <p className="mt-2">
             Le traitement de vos données personnelles est décrit dans notre{" "}
-            <a href="/confidentialite" className="text-bordeaux underline hover:text-gold">
+            <a href="/confidentialite" className="text-bordeaux underline hover:text-brand">
               politique de confidentialité
             </a>.
           </p>

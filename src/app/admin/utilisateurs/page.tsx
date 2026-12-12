@@ -22,7 +22,7 @@ export default async function AdminUsersPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
-      <Link href="/admin" className="text-sm text-bordeaux underline hover:text-gold">
+      <Link href="/admin" className="text-sm text-bordeaux underline hover:text-brand">
         ← Administration
       </Link>
       <h1 className="mt-2 text-2xl font-semibold text-bordeaux">Utilisateurs</h1>
@@ -48,7 +48,7 @@ export default async function AdminUsersPage() {
                 <td className="py-2 pr-3">{user.email}</td>
                 <td className="py-2 pr-3">
                   <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
-                    user.role === "ADMIN" ? "bg-bordeaux text-gold" : "bg-gray-100 text-gray-700"
+                    user.role === "ADMIN" ? "bg-bordeaux text-brand" : "bg-gray-100 text-gray-700"
                   }`}>
                     {user.role === "ADMIN" ? "Admin" : "Client"}
                   </span>

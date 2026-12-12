@@ -14,41 +14,45 @@ export async function SiteHeader() {
   const user = await getCurrentUser();
 
   return (
-    <header className="bg-bordeaux text-beige">
-      <div className="mx-auto max-w-5xl px-4 py-3">
-        {/* Ligne principale : logo + rubriques (bureau) + compte */}
+    <header className="sticky top-0 z-40 border-b border-line bg-cream/85 backdrop-blur-md">
+      <div className="mx-auto max-w-6xl px-4 py-3 sm:px-6">
         <div className="flex items-center justify-between gap-3">
-          <Link href="/" className="whitespace-nowrap text-lg font-semibold tracking-wide text-gold sm:text-xl">
-            Le Griffon
+          <Link href="/" className="group flex items-center gap-2.5" aria-label="Le Griffon, accueil">
+            <span aria-hidden="true" className="grid size-9 place-items-center rounded-full border border-brand/40 text-brand transition-colors group-hover:border-brand">
+              <svg viewBox="0 0 24 24" fill="none" className="size-5">
+                <path d="M12 2l2.3 5.6L20 8l-4 4 1 6-5-3-5 3 1-6-4-4 5.7-.4L12 2z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
+              </svg>
+            </span>
+            <span className="engraved text-lg text-brand-deep sm:text-xl">Le Griffon</span>
           </Link>
 
-          <div className="hidden items-center gap-2 md:flex">
+          <div className="hidden items-center gap-1 lg:flex">
             <NavPillars items={PILIERS} />
           </div>
 
-          <div className="flex items-center gap-3 text-xs sm:gap-4 sm:text-sm">
+          <div className="flex items-center gap-3 text-xs sm:gap-4">
             {user ? (
               <>
-                <Link href="/compte" className="hover:text-gold">
+                <Link href="/compte" className="font-medium text-foreground/75 transition-colors hover:text-brand">
                   Mon compte
                 </Link>
                 {user.role === "ADMIN" && (
-                  <Link href="/admin" className="hover:text-gold">
-                    Administration
+                  <Link href="/admin" className="font-medium text-foreground/75 transition-colors hover:text-brand">
+                    Admin
                   </Link>
                 )}
                 <form action={logoutAction}>
-                  <button type="submit" className="hover:text-gold">
+                  <button type="submit" className="font-medium text-foreground/60 transition-colors hover:text-brand">
                     Déconnexion
                   </button>
                 </form>
               </>
             ) : (
               <>
-                <Link
-                  href="/inscription"
-                  className="rounded border border-gold bg-bordeaux-dark px-2 py-1 font-medium text-gold hover:bg-gold hover:text-bordeaux-dark sm:px-3 sm:py-1.5"
-                >
+                <Link href="/connexion" className="hidden font-medium text-foreground/75 transition-colors hover:text-brand sm:inline">
+                  Connexion
+                </Link>
+                <Link href="/inscription" className="btn-ghost px-3 py-1.5 text-xs font-semibold">
                   Créer un compte
                 </Link>
               </>
@@ -56,10 +60,8 @@ export async function SiteHeader() {
           </div>
         </div>
 
-        {/* Rubriques visibles sur mobile : bandeau compact à défilement
-            horizontal. Sur bureau elles sont dans la ligne principale. */}
-        <div className="-mx-4 overflow-x-auto px-4 pb-1 pt-2 md:hidden">
-          <div className="flex items-center gap-2">
+        <div className="-mx-4 mt-2 overflow-x-auto px-4 pb-0.5 lg:hidden">
+          <div className="flex items-center gap-1">
             <NavPillars items={PILIERS} />
           </div>
         </div>
