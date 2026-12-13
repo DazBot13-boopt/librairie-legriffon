@@ -7,10 +7,9 @@ export function SiteFooter() {
         <div className="grid gap-10 sm:grid-cols-[1.5fr_1fr_1fr]">
           <div className="max-w-sm">
             <div className="flex items-center gap-2.5">
-              <span aria-hidden="true" className="grid size-9 place-items-center rounded-full border border-gold/50 text-gold">
-                <svg viewBox="0 0 24 24" fill="none" className="size-5">
-                  <path d="M12 2l2.3 5.6L20 8l-4 4 1 6-5-3-5 3 1-6-4-4 5.7-.4L12 2z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
-                </svg>
+              <span aria-hidden="true" className="grid size-9 place-items-center overflow-hidden rounded-full border border-gold/50">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/griffon-badge.png" alt="" className="size-full object-cover" />
               </span>
               <span className="engraved text-xl text-cream">Le Griffon</span>
             </div>
