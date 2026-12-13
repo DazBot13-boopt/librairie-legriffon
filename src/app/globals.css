@@ -12,25 +12,25 @@
   --color-foreground: #1c2b23;
   --color-cream: #f8f7f1;
   --color-surface: #ffffff;
-  --color-surface-2: #f0f4ec;
-  --color-surface-3: #e7ece1;
+  --color-surface-2: #f4f0f8;
+  --color-surface-3: #eae3f0;
 
   /* Vert — couleur principale */
-  --color-brand: #1f7a52;
-  --color-brand-deep: #124e36;
-  --color-brand-soft: #e5f0ea;
+  --color-brand: #6b21a8;
+  --color-brand-deep: #4c1d95;
+  --color-brand-soft: #f0e8f7;
 
   /* Or — accent discret */
-  --color-gold: #a9801f;
-  --color-gold-bright: #c19a34;
+  --color-gold: #d4af37;
+  --color-gold-bright: #e3c55e;
   --color-gold-dim: #d8c48a;
 
   /* Vert nuit (bandeaux verts) */
-  --color-night: #103b29;
+  --color-night: #2e1065;
 
   /* Alias historiques repris vers le vert */
-  --color-violet: #1f7a52;
-  --color-violet-deep: #e5f0ea;
+  --color-violet: #6b21a8;
+  --color-violet-deep: #f0e8f7;
 
   /* Texte */
   --color-parchment: #1c2b23;
@@ -38,8 +38,8 @@
   --color-line: #e3e5dc;
 
   /* Compat avec les anciens noms de tokens */
-  --color-bordeaux: #1f7a52;
-  --color-bordeaux-dark: #124e36;
+  --color-bordeaux: #6b21a8;
+  --color-bordeaux-dark: #4c1d95;
   --color-beige: #ffffff;
 
   /* Typographie — auto-hébergée (Fontsource), aucun appel réseau runtime */
